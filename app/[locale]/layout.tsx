@@ -6,7 +6,6 @@ import { Navbar } from '../components/nav';
 import { Analytics } from '@vercel/analytics/react';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { PreloadResources } from '../preload';
-import { SandpackCSS } from './blog/[slug]/sandpack';
 import { GoogleAnalytics } from '@next/third-parties/google'
 import Footer from '../components/footer';
 import { ViewTransitions } from 'next-view-transitions';
@@ -89,7 +88,6 @@ export default async function RootLayout({
       >
         <head>
           <script src='/theme.js'></script>
-          <SandpackCSS />
         </head>
         <body className="text-black bg-white dark:text-white dark:bg-[#111010] antialiased min-h-screen max-w-4xl flex flex-col md:flex-row mx-4 pt-8 lg:mx-auto">
           <NextIntlClientProvider messages={messages} locale={locale}>

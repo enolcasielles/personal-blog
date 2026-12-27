@@ -1,10 +1,8 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { MDXRemote } from 'next-mdx-remote/rsc';
-import { TweetComponent } from './tweet';
 import { highlight } from 'sugar-high';
 import React from 'react';
-import { LiveCode } from './sandpack';
 
 function Table({ data }) {
   let headers = data.headers.map((header, index) => (
@@ -159,16 +157,17 @@ let components = {
   Callout,
   ProsCard,
   ConsCard,
-  StaticTweet: TweetComponent,
   code: Code,
   Table,
-  LiveCode,
 };
 
 export function CustomMDX(props) {
   return (
     <MDXRemote
       {...props}
+      // v6 bloquea por defecto las expresiones JS del MDX. Aquí el contenido es
+      // propio y versionado en el repo, y los artículos las usan en las imágenes.
+      options={{ blockJS: false, ...props.options }}
       components={{ ...components, ...(props.components || {}) }}
     />
   );
