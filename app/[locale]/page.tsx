@@ -1,82 +1,124 @@
-import Image from "next/image";
-import ExperienceTimeline from "../components/experience-timeline";
-import CertificationsSection from "../components/certifications-section";
-import { experiences } from "../data/experience";
-import { certifications } from "../data/certifications";
-import SectionCard from "../components/section-card";
-import { setRequestLocale, getTranslations } from "next-intl/server";
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import Contact from 'app/components/contact';
+import PostList from 'app/components/post-list';
+import ProjectCard from 'app/components/project-card';
+import UntangleLine from 'app/components/untangle-line';
+import { projects } from 'app/data/projects';
+import { getBlogPosts } from 'app/db/blog';
+import { contactEmail, pageMetadata } from 'app/lib/site';
+import { Link } from 'i18n/navigation';
 
-export default async function Page({params}: {params: Promise<{locale: string}>}) {
-  const {locale} = await params;
- 
+const featured = ['beeping', 'airhopping', 'tappy', 'mooviment'];
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'Metadata' });
+  const metadata = pageMetadata({ locale, title: t('siteTitle'), description: t('siteDescription') });
+  return { ...metadata, title: { absolute: t('siteTitle') } };
+}
+
+export default async function Page({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   setRequestLocale(locale);
 
-  const t = await getTranslations("HomePage");
+  const t = await getTranslations('HomePage');
+  const steps = await getTranslations('Steps');
+  const cases = featured.map((id) => projects[locale].find((project) => project.id === id)!);
+  const posts = getBlogPosts({ locale }).slice(0, 3);
 
   return (
-    <section className="max-w-4xl mx-auto">
-      
-      <div className="grid grid-cols-1 md:grid-cols-[300px_1fr] gap-12 mb-20">
-        <div className="flex flex-col items-center space-y-6">
-          <div className="relative w-64 h-64 overflow-hidden rounded-full  hover:scale-105 transition-transform duration-300">
-            <Image 
-              fill
-              alt="enol-photo" 
-              src="/ec-photo.png" 
-              className="object-cover"
-              sizes="(max-width: 768px) 100vw, 300px"
-            />
-          </div>
-          
-          <div className="text-center">
-            <h2 className="font-bold text-2xl mb-2">Enol Casielles</h2>
-            <span className="inline-block px-4 py-2 bg-gray-100 dark:bg-gray-800 rounded-full text-sm font-medium">
-              {t("title")}
-            </span>
+    <>
+      <section className="container-page grid items-center gap-12 pb-16 pt-10 sm:pt-16 lg:grid-cols-[1fr_340px] lg:gap-16 lg:pb-24">
+        <div>
+          <h1 className="heading-1 lg:text-[4.25rem]">{t('title')}</h1>
+          <p className="lead mt-7 max-w-xl">{t('lead')}</p>
+          <div className="mt-9 flex flex-wrap gap-3">
+            <a href={`mailto:${contactEmail}`} className="button-primary">
+              {t('contact')}
+            </a>
+            <Link href="/how-i-work" className="button-secondary">
+              {t('how')}
+            </Link>
           </div>
         </div>
-
-        <div className="space-y-6">
-          <p className="text-lg leading-relaxed prose prose-neutral dark:prose-invert">
-            {t("description1")}
-            <a 
-              href="https://www.mooviment.com" 
-              target="_blank" 
-              className="text-blue-500 hover:text-blue-600 dark:text-blue-400 dark:hover:text-blue-300 font-medium transition-colors"
-            >
-              {" "}{t("moovimentLink")}
-            </a>{t("description1End")}
-          </p>
-          
-          <p className="text-lg leading-relaxed prose prose-neutral dark:prose-invert">
-            {t("description2")}
-          </p>
-        </div>
-      </div>
-
-      <div className="mb-20">
-        <h2 className="font-bold text-3xl mb-8 tracking-tighter">{t("exploreContent")}</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <SectionCard 
-            title={t("blogTitle")}
-            description={t("blogDescription")}
-            href="/blog"
-            buttonText={t("blogButton")}
-          />
-          <SectionCard 
-            title={t("projectsTitle")}
-            description={t("projectsDescription")}
-            href="/projects"
-            buttonText={t("projectsButton")}
+        <div className="relative aspect-square w-full max-w-[340px] overflow-hidden rounded-3xl bg-accent-strong lg:aspect-[4/5]">
+          <Image
+            src="/ec-photo.png"
+            alt={t('photoAlt')}
+            width={430}
+            height={430}
+            priority
+            fetchPriority="high"
+            sizes="(max-width: 1024px) 340px, 425px"
+            className="absolute bottom-0 left-1/2 w-full max-w-none -translate-x-1/2 lg:w-[125%]"
           />
         </div>
-      </div>
+      </section>
 
-      <ExperienceTimeline experiences={experiences[locale]} />
+      <section className="border-y border-line bg-surface">
+        <div className="container-page py-16 sm:py-20">
+          <h2 className="heading-2">{t('stepsTitle')}</h2>
+          <UntangleLine className="mt-6" />
+          <ol className="mt-8 grid gap-10 md:grid-cols-3 md:gap-12">
+            {[1, 2, 3].map((step) => (
+              <li key={step}>
+                <h3 className="heading-3">{steps(`step${step}Title`)}</h3>
+                <p className="mt-2 leading-relaxed text-muted">{steps(`step${step}Text`)}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-      <div className="mt-20">
-        <CertificationsSection certifications={certifications[locale]} />
-      </div>
-    </section>
+      <section className="container-page grid gap-10 pt-20 sm:pt-28 lg:grid-cols-[20rem_1fr] lg:gap-16">
+        <h2 className="heading-2">{t('helpTitle')}</h2>
+        <dl className="divide-y divide-line border-y border-line">
+          {[1, 2, 3].map((item) => (
+            <div key={item} className="grid gap-2 py-7 sm:grid-cols-[13rem_1fr] sm:gap-8">
+              <dt className="heading-3">{t(`help${item}Title`)}</dt>
+              <dd className="leading-relaxed text-muted">{t(`help${item}Text`)}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="container-page pt-20 sm:pt-28">
+        <div className="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="heading-2">{t('casesTitle')}</h2>
+          <Link href="/projects" className="text-link">
+            {t('casesLink')}
+          </Link>
+        </div>
+        <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
+          {cases.map((project) => (
+            <ProjectCard key={project.id} project={project} />
+          ))}
+        </div>
+      </section>
+
+      <section className="container-page grid gap-6 pt-20 sm:pt-28 lg:grid-cols-[20rem_1fr] lg:gap-16">
+        <h2 className="heading-2">{t('aboutTitle')}</h2>
+        <div>
+          <p className="max-w-2xl text-xl leading-relaxed">{t('aboutText')}</p>
+          <Link href="/about" className="text-link mt-6 inline-block">
+            {t('aboutLink')}
+          </Link>
+        </div>
+      </section>
+
+      <section className="container-page pt-20 sm:pt-28">
+        <div className="mb-10 flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="heading-2">{t('blogTitle')}</h2>
+          <Link href="/blog" className="text-link">
+            {t('blogLink')}
+          </Link>
+        </div>
+        <PostList posts={posts} headingLevel="h3" />
+      </section>
+
+      <Contact />
+    </>
   );
 }

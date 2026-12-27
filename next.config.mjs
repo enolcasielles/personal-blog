@@ -4,6 +4,17 @@ const withNextIntl = createNextIntlPlugin();
 
 const nextConfig = {
   transpilePackages: ['next-mdx-remote'],
+  redirects() {
+    return [
+      { source: '/:locale(es|en)/consulting', destination: '/:locale/how-i-work', permanent: true },
+      { source: '/consulting', destination: '/how-i-work', permanent: true },
+      { source: '/:locale(es|en)/work', destination: '/:locale/projects', permanent: true },
+      { source: '/work', destination: '/projects', permanent: true },
+      // Kit Digital es un programa español: sus páginas solo existen en español.
+      { source: '/en/services/:path*', destination: '/es/services/:path*', permanent: false },
+      { source: '/services/:path*', destination: '/es/services/:path*', permanent: false },
+    ];
+  },
   headers() {
     return [
       {

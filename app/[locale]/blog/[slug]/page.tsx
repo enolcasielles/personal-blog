@@ -1,119 +1,83 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { CustomMDX } from 'app/components/mdx';
 import { getBlogPosts } from 'app/db/blog';
+import { formatDate, localizedUrl, pageMetadata } from 'app/lib/site';
+import { Link } from 'i18n/navigation';
 import { locales } from 'i18n/routing';
 
-export async function generateMetadata({
-  params,
-}): Promise<Metadata | undefined> {
-  const {locale, slug} = await params;
-  let post = getBlogPosts({locale: locale}).find((post) => post.slug === slug);
-  if (!post) {
-    return;
-  }
+type Params = Promise<{ locale: string; slug: string }>;
 
-  let {
-    title,
-    publishedAt: publishedTime,
-    summary: description,
-  } = post.metadata;
-  let ogImage = `https://www.enolcasielles.com/blog/${params.slug}/og-image.png`;
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata | undefined> {
+  const { locale, slug } = await params;
+  const post = getBlogPosts({ locale }).find((post) => post.slug === slug);
+  if (!post) return;
 
-  return {
-    title,
-    description,
-    openGraph: {
-      title,
-      description,
-      type: 'article',
-      publishedTime,
-      url: `https://www.enolcasielles.com/blog/${post.slug}`,
-      images: [
-        {
-          url: ogImage,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title,
-      description,
-      images: [ogImage],
-    },
-  };
-}
-
-export async function generateStaticParams() {
-  const result: {slug: string, locale: string}[] = [];
-  for (const locale of locales) {
-    let posts = getBlogPosts({locale: locale});
-    result.push(...posts.map((post) => ({
-      slug: post.slug,
-      locale: locale,
-    })));
-  }
-  return result;
-}
-
-
-function formatDate(date: string) {
-  if (!date.includes('T')) {
-    date = `${date}T00:00:00`;
-  }
-  let targetDate = new Date(date);
-
-  let fullDate = targetDate.toLocaleString('es-es', {
-    month: 'long',
-    day: 'numeric',
-    year: 'numeric',
+  return pageMetadata({
+    locale,
+    path: `/blog/${slug}`,
+    title: post.metadata.title,
+    description: post.metadata.summary,
+    publishedTime: post.metadata.publishedAt,
   });
-
-  return `${fullDate}`;
 }
 
-export default async function Blog({ params }) {
-  const _params = await params;
-  let post = getBlogPosts({locale: _params.locale}).find((post) => post.slug === _params.slug);
+export function generateStaticParams() {
+  return locales.flatMap((locale) => getBlogPosts({ locale }).map(({ slug }) => ({ locale, slug })));
+}
+
+export default async function BlogPostPage({ params }: { params: Params }) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+
+  const t = await getTranslations('BlogPage');
+  const post = getBlogPosts({ locale }).find((post) => post.slug === slug);
 
   if (!post) {
     notFound();
   }
 
+  const url = localizedUrl(locale, `/blog/${slug}`);
+
   return (
-    <section>
+    <article className="container-page">
       <script
         type="application/ld+json"
-        suppressHydrationWarning
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'BlogPosting',
             headline: post.metadata.title,
             datePublished: post.metadata.publishedAt,
-            dateModified: post.metadata.publishedAt,
             description: post.metadata.summary,
-            image: `https://www.enolcasielles.com${post.metadata.image}`,
-            url: `https://www.enolcasielles.com/blog/${post.slug}`,
+            image: `${url}/opengraph-image`,
+            url,
+            inLanguage: locale,
             author: {
               '@type': 'Person',
               name: 'Enol Casielles',
+              url: localizedUrl(locale, '/about'),
             },
-          }),
+          }).replace(/</g, '\\u003c'),
         }}
       />
-      <h1 className="title font-medium text-4xl tracking-tighter">
-        {post.metadata.title}
-      </h1>
-      <div className="flex justify-between items-center mt-2 mb-8 text-sm">
-        <p className="text-lg text-neutral-600 dark:text-neutral-400">
-          {formatDate(post.metadata.publishedAt)}
-        </p>
+      <div className="mx-auto max-w-[44rem]">
+        <header className="border-b border-line pb-10 pt-8 sm:pt-12">
+          <Link href="/blog" className="inline-flex items-center gap-2 py-2 text-muted transition-colors hover:text-ink">
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            {t('backToBlog')}
+          </Link>
+          <h1 className="heading-1 mt-6 sm:text-5xl">{post.metadata.title}</h1>
+          <time dateTime={post.metadata.publishedAt} className="mt-5 block text-muted">
+            {formatDate(post.metadata.publishedAt, locale)}
+          </time>
+        </header>
+        <div className="prose prose-lg mt-10 max-w-none">
+          <CustomMDX source={post.content} />
+        </div>
       </div>
-      <div className="h-[1px] bg-gray-500 mb-8"></div>
-      <article className="prose prose-quoteless prose-neutral dark:prose-invert max-w-[1200px]">
-        <CustomMDX source={post.content} />
-      </article>
-    </section>
+    </article>
   );
 }

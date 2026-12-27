@@ -1,52 +1,123 @@
 {
-  "HomePage": {
-    "title": "Ingeniero de software",
-    "description1": "Ingeniero de software con más de 10 años de experiencia en desarrollo full-stack y liderazgo técnico de proyectos. Mi trayectoria combina la implementación de soluciones de software complejas con una formación continua en tecnologías emergentes. Estrechamente vinculado al ecosistema de startups, donde he fundado y desarrollado proyectos exitosos como",
-    "moovimentLink": "mooviment.com",
-    "description1End": ", aplicando tecnologías de vanguardia para crear productos innovadores que generan valor real para los usuarios.",
-    "description2": "Me especializo en el diseño de arquitecturas robustas que integran tecnologías modernas de desarrollo, siguiendo las mejores prácticas para la construcción de productos de alta calidad. Mi experiencia abarca todas las fases del ciclo de vida del desarrollo, desde la planificación estratégica inicial hasta el despliegue y mantenimiento en producción.",
-    "exploreContent": "Explora mi contenido",
-    "blogTitle": "Blog",
-    "blogDescription": "Artículos sobre desarrollo web, tecnologías emergentes y cualquier aprendizaje que me resulte interesante.",
-    "blogButton": "Ver artículos",
+  "Metadata": {
+    "siteTitle": "Enol Casielles: de procesos manuales a software en producción",
+    "siteDescription": "Entro en tu empresa, entiendo cómo trabaja el equipo y construyo el software que necesita. Casi 15 años llevando soluciones a producción.",
+    "howTitle": "Cómo trabajo",
+    "howDescription": "Entro, entiendo el proceso real, construyo la solución con tu equipo y la dejo funcionando.",
     "projectsTitle": "Proyectos",
-    "projectsDescription": "Descubre los proyectos en los que trabajo, desde aplicaciones web hasta experimentos con IA.",
-    "projectsButton": "Ver proyectos"
-  },
-  "ExperienceTimeline": {
-    "title": "Experiencia Profesional",
-    "description": "A continuación, puedes ver mi experiencia profesional en el sector tecnológico."
-  },
-  "CertificationsSection": {
-    "title": "Certificaciones y Cursos",
-    "description": "Formación continua y certificaciones que han contribuido a mi crecimiento profesional.",
-    "viewCertificate": "Ver certificación",
-    "viewCourse": "Ver curso"
+    "projectsDescription": "Logística, viajes, hostelería y finanzas: qué necesitaba cada empresa y qué construí.",
+    "blogTitle": "Blog",
+    "blogDescription": "Artículos sobre desarrollo de software, arquitectura e inteligencia artificial.",
+    "aboutTitle": "Sobre mí",
+    "aboutDescription": "Trayectoria y formación de Enol Casielles, desarrollador y fundador."
   },
   "Navbar": {
+    "home": "Inicio",
+    "how": "Cómo trabajo",
+    "projects": "Proyectos",
     "blog": "Blog",
-    "projects": "Proyectos"
+    "about": "Sobre mí",
+    "contact": "Escríbeme",
+    "menu": "Menú",
+    "skip": "Saltar al contenido",
+    "language": "Idioma",
+    "theme": "Cambiar entre tema claro y oscuro"
+  },
+  "HomePage": {
+    "title": "Convierto procesos manuales en software que funciona en producción",
+    "lead": "Entro en tu empresa, entiendo cómo trabaja el equipo de verdad y construyo la solución con quienes la van a usar. Cuando termino, queda funcionando.",
+    "contact": "Escríbeme",
+    "how": "Cómo trabajo",
+    "photoAlt": "Retrato de Enol Casielles",
+    "stepsTitle": "Del lío a lo que funciona",
+    "helpTitle": "En qué puedo ayudarte",
+    "help1Title": "Herramientas internas",
+    "help1Text": "Los pedidos, las reservas o el stock que hoy viven en hojas de cálculo y correos pasan a un sistema con permisos, historial y una sola versión de los datos.",
+    "help2Title": "Sistemas que no se hablan",
+    "help2Text": "La tienda online, los pagos y el almacén intercambian datos sin que nadie los copie a mano de una pantalla a otra.",
+    "help3Title": "IA en el trabajo diario",
+    "help3Text": "Agentes que trabajan con los datos de tu empresa, con límites claros y una persona que revisa donde un error cuesta dinero.",
+    "casesTitle": "Lo que he construido",
+    "casesLink": "Ver todos los proyectos",
+    "aboutTitle": "Casi 15 años construyendo producto",
+    "aboutText": "He fundado empresas, he liderado equipos y he programado casi todo lo que cuento aquí. Hoy soy CTO y cofundador de RockStar Data, donde trabajamos con datos y agentes de IA para grupos de restauración.",
+    "aboutLink": "Mi trayectoria",
+    "blogTitle": "Últimos artículos",
+    "blogLink": "Ver el blog"
+  },
+  "Steps": {
+    "step1Title": "Entro y entiendo",
+    "step1Text": "Me siento con quien hace el trabajo cada día. Quiero ver las hojas de cálculo, las excepciones y los pasos que nadie ha escrito.",
+    "step2Title": "Construyo con tu equipo",
+    "step2Text": "Empezamos por lo que más duele. Entregas pequeñas, que el equipo usa y corrige antes de seguir.",
+    "step3Title": "Queda funcionando",
+    "step3Text": "En producción, con accesos controlados y avisos si algo falla. Tu equipo sabe usarlo y no depende de mí."
+  },
+  "HowPage": {
+    "title": "Trabajo dentro de tu equipo, no desde fuera",
+    "lead": "Muchos proyectos de software fallan antes de escribir código: se construye lo que alguien describió en una reunión, no lo que pasa cada día. Por eso empiezo dentro.",
+    "getLabel": "Qué te llevas",
+    "step1Text": "Hablo con quien hace el trabajo y lo sigo de principio a fin. Miro de dónde salen los datos, quién los corrige y qué pasa cuando algo se sale de lo normal. A veces la conclusión es que no hace falta software nuevo, y también te lo digo.",
+    "step1Get": "Un mapa del proceso real y una propuesta concreta: qué construir primero, qué dejar fuera y por qué.",
+    "step2Text": "Elegimos una parte pequeña que ya sirva por sí sola y la ponemos en manos del equipo. Lo que aprendemos con el uso decide el siguiente paso. Me adapto a las herramientas que ya tenéis siempre que tenga sentido.",
+    "step2Get": "Software que el equipo usa desde las primeras entregas, no una demo al final.",
+    "step3Text": "Llevarlo a producción es parte del trabajo, no un extra. Dejo el despliegue automatizado, las copias de seguridad, los avisos y la documentación que tu equipo necesita para seguir sin mí.",
+    "step3Get": "Una solución en marcha, con el código en tus manos y alguien en tu equipo que sabe mantenerla.",
+    "safeTitle": "Seguro desde el primer día",
+    "safe1Title": "Accesos mínimos",
+    "safe1Text": "Cada persona y cada sistema ve solo lo que necesita. Yo también.",
+    "safe2Title": "Cambios reversibles",
+    "safe2Text": "Todo cambio se revisa y se prueba antes de publicarse, y se puede deshacer.",
+    "safe3Title": "IA con límites",
+    "safe3Text": "Un agente no toma solo decisiones que no se puedan corregir. Lo que hace queda registrado.",
+    "fitTitle": "Cuándo no soy la mejor opción",
+    "fit1": "Si un producto que ya existe resuelve tu problema, te diré cuál y te ahorras el desarrollo.",
+    "fit2": "Si nadie del equipo puede dedicarle un rato cada semana, la solución no va a encajar.",
+    "fit3": "Si buscas a alguien que ejecute una lista cerrada de tareas, hay perfiles más adecuados."
+  },
+  "Contact": {
+    "title": "¿Qué proceso os está quitando horas?",
+    "text": "Cuéntame qué hacéis, con qué herramientas y dónde se atasca. Te diré si puedo ayudarte y por dónde empezaría."
   },
   "ProjectsPage": {
     "title": "Proyectos",
-    "description": "Algunos de los proyectos en los que he trabajado en los últimos años",
-    "startups": "Startups Lanzadas",
-    "experiments": "Experimentos",
-    "clients": "Trabajos para Clientes"
+    "description": "Qué necesitaba cada empresa y qué construí yo.",
+    "clients": "Para empresas",
+    "startups": "Empresas que he fundado",
+    "experiments": "Proyectos personales",
+    "experimentsDescription": "Donde pruebo ideas y tecnología antes de recomendarlas."
   },
   "ProjectDetail": {
-    "backToProjects": "Volver a proyectos",
-    "description": "Descripción",
-    "customer": "Cliente",
-    "responsibility": "Responsabilidad",
+    "backToProjects": "Todos los proyectos",
+    "situation": "La situación",
+    "work": "Qué hice",
+    "outcome": "En qué quedó",
+    "role": "Mi papel",
     "technologies": "Tecnologías",
-    "challenges": "Desafíos",
-    "viewWebsite": "Ver sitio web",
-    "viewCode": "Ver código",
-    "readMore": "Leer más"
+    "viewWebsite": "Ver la web",
+    "viewCode": "Ver el código",
+    "readMore": "Leer el artículo",
+    "coverAlt": "Capturas de {title}"
   },
   "BlogPage": {
     "title": "Blog",
-    "description": "Artículos sobre desarrollo web, tecnologías emergentes y creación de productos digitales"
+    "description": "Lo que aprendo construyendo software: arquitectura, herramientas e inteligencia artificial.",
+    "backToBlog": "Todos los artículos"
+  },
+  "AboutPage": {
+    "title": "Desarrollo software y me quedo hasta que funciona",
+    "lead1": "Llevo casi 15 años entre startups y empresas, construyendo productos desde cero. He sido fundador, responsable técnico y desarrollador, a veces todo a la vez.",
+    "lead2": "Eso me enseñó que lo difícil no suele ser el código. Lo difícil es entender qué necesita la gente que va a usarlo y conseguir que siga funcionando cuando ya no estás delante.",
+    "experienceTitle": "Trayectoria",
+    "educationTitle": "Formación",
+    "educationText": "Soy ingeniero de caminos de formación y desarrollador por vocación. Estos son algunos de los cursos que he hecho desde entonces."
+  },
+  "Footer": {
+    "email": "Correo"
+  },
+  "NotFound": {
+    "title": "Esta página no existe",
+    "text": "Puede que el enlace sea antiguo o que la dirección tenga un error.",
+    "link": "Volver al inicio"
   }
 }

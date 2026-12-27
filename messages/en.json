@@ -1,52 +1,123 @@
 {
-  "HomePage": {
-    "title": "Software Engineer",
-    "description1": "Software engineer with over 10 years of experience in full-stack development and technical project leadership. My career combines the implementation of complex software solutions with continuous training in emerging technologies. Closely linked to the startup ecosystem, where I have founded and developed successful projects such as",
-    "moovimentLink": "mooviment.com",
-    "description1End": ", applying cutting-edge technologies to create innovative products that generate real value for users.",
-    "description2": "I specialize in designing robust architectures that integrate modern development technologies, following best practices for building high-quality products. My experience spans all phases of the development lifecycle, from initial strategic planning to deployment and production maintenance.",
-    "exploreContent": "Explore my content",
-    "blogTitle": "Blog",
-    "blogDescription": "Articles about web development, emerging technologies, and any interesting learning I find.",
-    "blogButton": "View articles",
+  "Metadata": {
+    "siteTitle": "Enol Casielles: from manual processes to software in production",
+    "siteDescription": "I join your company, learn how the team works and build the software it needs with them. Almost 15 years taking solutions to production.",
+    "howTitle": "How I work",
+    "howDescription": "I step in, understand the real process, build the solution with your team and leave it running.",
     "projectsTitle": "Projects",
-    "projectsDescription": "Discover the projects I've been working on, from web applications to some AI experiments.",
-    "projectsButton": "View projects"
-  },
-  "ExperienceTimeline": {
-    "title": "Professional Experience",
-    "description": "Below, you can see my professional experience in the technology sector."
-  },
-  "CertificationsSection": {
-    "title": "Certifications and Courses",
-    "description": "Continuous training and certifications that have contributed to my professional growth.",
-    "viewCertificate": "View certification",
-    "viewCourse": "View course"
+    "projectsDescription": "Logistics, travel, hospitality and finance: what each company needed and what I built.",
+    "blogTitle": "Blog",
+    "blogDescription": "Articles on software development, architecture and artificial intelligence.",
+    "aboutTitle": "About",
+    "aboutDescription": "The background and training of Enol Casielles, developer and founder."
   },
   "Navbar": {
+    "home": "Home",
+    "how": "How I work",
+    "projects": "Projects",
     "blog": "Blog",
-    "projects": "Projects"
+    "about": "About",
+    "contact": "Get in touch",
+    "menu": "Menu",
+    "skip": "Skip to content",
+    "language": "Language",
+    "theme": "Switch between light and dark theme"
+  },
+  "HomePage": {
+    "title": "I turn manual processes into software that works in production",
+    "lead": "I join your company, learn how the team really works and build the solution with the people who'll use it. When I leave, it keeps running.",
+    "contact": "Get in touch",
+    "how": "How I work",
+    "photoAlt": "Portrait of Enol Casielles",
+    "stepsTitle": "From tangled to working",
+    "helpTitle": "How I can help",
+    "help1Title": "Internal tools",
+    "help1Text": "Orders, bookings or stock that live in spreadsheets and emails move to one system, with permissions, history and a single version of the data.",
+    "help2Title": "Systems that don't talk",
+    "help2Text": "Your online store, payments and warehouse exchange data without anyone copying it from one screen to another.",
+    "help3Title": "AI in daily work",
+    "help3Text": "Agents that work with your company's data, with clear limits and a person checking wherever a mistake costs money.",
+    "casesTitle": "What I've built",
+    "casesLink": "See all projects",
+    "aboutTitle": "Almost 15 years building products",
+    "aboutText": "I've founded companies, led teams and written most of the code behind what you see here. Today I'm CTO and co-founder of RockStar Data, where we work with data and AI agents for restaurant groups.",
+    "aboutLink": "My background",
+    "blogTitle": "Latest articles",
+    "blogLink": "Go to the blog"
+  },
+  "Steps": {
+    "step1Title": "I step in and learn",
+    "step1Text": "I sit with the people who do the work every day. I want to see the spreadsheets, the exceptions and the steps nobody wrote down.",
+    "step2Title": "I build with your team",
+    "step2Text": "We start where it hurts most. Small releases that the team uses and corrects before we move on.",
+    "step3Title": "It keeps running",
+    "step3Text": "In production, with controlled access and alerts if something fails. Your team knows how to use it and doesn't depend on me."
+  },
+  "HowPage": {
+    "title": "I work inside your team, not from the outside",
+    "lead": "Many software projects fail before any code is written: they build what someone described in a meeting, not what happens every day. That's why I start on the inside.",
+    "getLabel": "What you get",
+    "step1Text": "I talk to the people doing the work and follow it from start to finish. I look at where the data comes from, who corrects it and what happens when something is out of the ordinary. Sometimes the answer is that you don't need new software, and I'll tell you that too.",
+    "step1Get": "A map of the real process and a concrete proposal: what to build first, what to leave out and why.",
+    "step2Text": "We pick a small part that is already useful by itself and put it in the team's hands. What we learn from using it decides the next step. I fit in with the tools you already have whenever that makes sense.",
+    "step2Get": "Software the team uses from the first releases, not a demo at the end.",
+    "step3Text": "Getting to production is part of the job, not an extra. I leave automated deployments, backups, alerts and the documentation your team needs to carry on without me.",
+    "step3Get": "A working solution, with the code in your hands and someone on your team who can maintain it.",
+    "safeTitle": "Safe from day one",
+    "safe1Title": "Minimal access",
+    "safe1Text": "Every person and every system sees only what they need. That includes me.",
+    "safe2Title": "Reversible changes",
+    "safe2Text": "Every change is reviewed and tested before release, and can be undone.",
+    "safe3Title": "AI with limits",
+    "safe3Text": "An agent never makes decisions alone that can't be corrected. What it does is logged.",
+    "fitTitle": "When I'm not the best choice",
+    "fit1": "If an existing product solves your problem, I'll tell you which one and save you the development.",
+    "fit2": "If nobody on the team can spare some time each week, the solution won't fit.",
+    "fit3": "If you want someone to work through a closed list of tasks, other profiles suit you better."
+  },
+  "Contact": {
+    "title": "Which process is eating your team's hours?",
+    "text": "Tell me what you do, which tools you use and where it gets stuck. I'll tell you whether I can help and where I'd start."
   },
   "ProjectsPage": {
     "title": "Projects",
-    "description": "Some of the projects I've worked on in recent years",
-    "startups": "Launched Startups",
-    "experiments": "Experiments",
-    "clients": "Client Work"
+    "description": "What each company needed and what I built.",
+    "clients": "For companies",
+    "startups": "Companies I founded",
+    "experiments": "Personal projects",
+    "experimentsDescription": "Where I test ideas and technology before recommending them."
   },
   "ProjectDetail": {
-    "backToProjects": "Back to projects",
-    "description": "Description",
-    "customer": "Client",
-    "responsibility": "Responsibility",
+    "backToProjects": "All projects",
+    "situation": "The situation",
+    "work": "What I did",
+    "outcome": "How it turned out",
+    "role": "My role",
     "technologies": "Technologies",
-    "challenges": "Challenges",
-    "viewWebsite": "View website",
-    "viewCode": "View code",
-    "readMore": "Read more"
+    "viewWebsite": "Visit the website",
+    "viewCode": "See the code",
+    "readMore": "Read the article",
+    "coverAlt": "Screenshots of {title}"
   },
   "BlogPage": {
     "title": "Blog",
-    "description": "Articles about web development, emerging technologies, and digital product creation"
+    "description": "What I learn building software: architecture, tools and artificial intelligence.",
+    "backToBlog": "All articles"
+  },
+  "AboutPage": {
+    "title": "I build software and stay until it works",
+    "lead1": "I've spent almost 15 years between startups and companies, building products from scratch. I've been a founder, a tech lead and a developer, sometimes all at once.",
+    "lead2": "It taught me that the code is rarely the hard part. The hard part is understanding what the people who'll use it need, and making sure it keeps working when you're no longer in the room.",
+    "experienceTitle": "Experience",
+    "educationTitle": "Training",
+    "educationText": "I trained as a civil engineer and became a developer by choice. These are some of the courses I've taken since."
+  },
+  "Footer": {
+    "email": "Email"
+  },
+  "NotFound": {
+    "title": "This page doesn't exist",
+    "text": "The link may be old, or the address may have a typo.",
+    "link": "Back to home"
   }
 }

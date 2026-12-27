@@ -1,21 +1,19 @@
-import EUFundsBanner from "../../../components/eu-funds-banner";
+import EUFundsBanner from "app/components/eu-funds-banner";
 
 export default function EcommercePage() {
   return (
     <section className="max-w-4xl mx-auto">
       
-      <h1 className="font-bold text-5xl mb-8 tracking-tighter bg-gradient-to-r from-black to-gray-500 dark:from-white dark:to-gray-400 bg-clip-text text-transparent">
+      <h1 className="heading-1 mb-8">
         Comercio Electrónico
       </h1>
       
-      <div className="h-[2px] w-full bg-gradient-to-r from-black to-transparent dark:from-white mb-12"></div>
-      
       <EUFundsBanner />
       
-      <div className="prose prose-neutral dark:prose-invert max-w-none">
+      <div className="prose max-w-none">
         <div className="mb-12">
           <h2 className="text-3xl font-bold mb-4">Solución: Tienda Online Profesional</h2>
-          <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg mb-6">
+          <div className="bg-surface border border-line p-6 rounded-lg mb-6">
             <p className="text-lg font-medium mb-2">Categoría de Solución:</p>
             <p>Comercio Electrónico</p>
           </div>
@@ -38,7 +36,7 @@ export default function EcommercePage() {
 
         <div className="mb-12">
           <h2 className="text-3xl font-bold mb-4">Precios</h2>
-          <div className="bg-gray-50 dark:bg-gray-800 p-6 rounded-lg">
+          <div className="bg-surface border border-line p-6 rounded-lg">
             <ul className="list-disc pl-6 space-y-4">
               <li>Tienda Online Básica: desde 2.000€
                 <ul className="list-disc pl-6 mt-2 text-sm">
@@ -59,7 +57,7 @@ export default function EcommercePage() {
               </li>
             </ul>
 
-            <p className="mt-6 text-sm text-gray-600 dark:text-gray-400">
+            <div className="mt-6 text-sm text-muted">
               * Todos los precios incluyen:
               <ul className="list-disc pl-6 mt-2">
                 <li>Desarrollo e implementación completa</li>
@@ -67,7 +65,7 @@ export default function EcommercePage() {
                 <li>Formación en gestión de la tienda</li>
                 <li>Soporte técnico por 12 meses</li>
               </ul>
-            </p>
+            </div>
           </div>
         </div>
 

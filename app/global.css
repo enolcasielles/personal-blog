@@ -2,53 +2,174 @@
 @tailwind components;
 @tailwind utilities;
 
-::selection {
-  background-color: #47a3f3;
-  color: #fefefe;
-}
-
 :root {
+  color-scheme: light;
+  --paper: 247 248 246;
+  --surface: 255 255 255;
+  --ink: 21 32 43;
+  --muted: 82 95 104;
+  --line: 217 222 218;
+  --accent: 23 104 84;
+  --accent-strong: 20 89 74;
+  --on-accent: 244 246 243;
+
   --sh-class: #2d5e9d;
   --sh-identifier: #354150;
-  --sh-sign: #8996a3;
-  --sh-string: #007f7a;
-  --sh-keyword: #e02518;
-  --sh-comment: #a19595;
-  --sh-jsxliterals: #6266d1;
+  --sh-sign: #66727e;
+  --sh-string: #00736e;
+  --sh-keyword: #c22014;
+  --sh-comment: #766c6c;
+  --sh-jsxliterals: #5458c4;
 }
 
-
 :root.dark {
-  --sh-class: #4c97f8;
-  --sh-identifier: white;
-  --sh-keyword: #f47067;
-  --sh-string: #0fa295;
+  color-scheme: dark;
+  --paper: 15 22 28;
+  --surface: 23 32 40;
+  --ink: 235 239 234;
+  --muted: 157 170 177;
+  --line: 43 55 64;
+  --accent: 116 203 177;
+  --accent-strong: 26 100 83;
+  --on-accent: 13 27 23;
+
+  --sh-class: #7fb2fb;
+  --sh-identifier: #ebefea;
+  --sh-sign: #9daab1;
+  --sh-keyword: #f58b84;
+  --sh-string: #5cc9bd;
+  --sh-comment: #93a0a6;
+  --sh-jsxliterals: #a5a8f0;
+}
+
+::selection {
+  background-color: rgb(var(--accent));
+  color: rgb(var(--on-accent));
 }
 
 html {
-  min-width: 360px;
+  min-width: 320px;
+  scroll-padding-top: 2rem;
 }
 
-.prose .anchor {
-  @apply absolute invisible no-underline;
-
-  margin-left: -1em;
-  padding-right: 0.5em;
-  width: 80%;
-  max-width: 700px;
-  cursor: pointer;
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
-.anchor:hover {
-  @apply visible;
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .heading-1 {
+    @apply font-display font-semibold tracking-[-0.03em] leading-[1.03] text-[2.5rem] sm:text-6xl;
+    text-wrap: balance;
+  }
+
+  .heading-2 {
+    @apply font-display font-semibold tracking-[-0.02em] leading-[1.1] text-3xl sm:text-4xl;
+    text-wrap: balance;
+  }
+
+  .heading-3 {
+    @apply font-display font-semibold tracking-[-0.01em] leading-snug text-xl;
+  }
+
+  .lead {
+    @apply text-lg sm:text-xl leading-relaxed text-muted;
+    text-wrap: pretty;
+  }
+
+  .button {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium transition-colors;
+  }
+
+  .button-primary {
+    @apply button bg-accent text-on-accent hover:bg-ink hover:text-paper;
+  }
+
+  .button-secondary {
+    @apply button border border-line text-ink hover:border-ink;
+  }
+
+  .text-link {
+    @apply font-medium text-accent underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent;
+  }
+}
+
+/* La línea que se desenreda: se dibuja una vez al cargar. */
+@media (prefers-reduced-motion: no-preference) {
+  .untangle-path {
+    stroke-dasharray: 1;
+    animation: untangle 2.4s cubic-bezier(0.45, 0, 0.2, 1) both;
+  }
+
+  .untangle-end {
+    animation: untangle-end 0.4s ease-out 2.2s both;
+  }
+}
+
+@keyframes untangle {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes untangle-end {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Artículos */
+.prose {
+  --tw-prose-body: rgb(var(--ink));
+  --tw-prose-headings: rgb(var(--ink));
+  --tw-prose-links: rgb(var(--accent));
+  --tw-prose-bold: rgb(var(--ink));
+  --tw-prose-counters: rgb(var(--muted));
+  --tw-prose-bullets: rgb(var(--muted));
+  --tw-prose-hr: rgb(var(--line));
+  --tw-prose-quotes: rgb(var(--ink));
+  --tw-prose-quote-borders: rgb(var(--accent));
+  --tw-prose-captions: rgb(var(--muted));
+  --tw-prose-code: rgb(var(--ink));
+  --tw-prose-pre-code: rgb(var(--ink));
+  --tw-prose-pre-bg: rgb(var(--surface));
+  --tw-prose-th-borders: rgb(var(--line));
+  --tw-prose-td-borders: rgb(var(--line));
+}
+
+.prose h1,
+.prose h2,
+.prose h3,
+.prose h4 {
+  @apply font-display font-semibold tracking-[-0.015em];
+  text-wrap: balance;
 }
 
 .prose a {
-  @apply transition-all decoration-neutral-400 dark:decoration-neutral-600 underline-offset-2 decoration-[0.1em];
+  @apply font-medium underline-offset-4 transition-colors;
+  text-decoration-color: rgb(var(--accent) / 0.4);
+}
+
+.prose a:hover {
+  text-decoration-color: rgb(var(--accent));
+}
+
+.prose .anchor {
+  @apply invisible absolute no-underline;
+  margin-left: -1em;
+  padding-right: 0.5em;
 }
 
 .prose .anchor:after {
-  @apply text-neutral-300 dark:text-neutral-700;
+  @apply text-muted;
   content: '#';
 }
 
@@ -57,77 +178,33 @@ html {
 }
 
 .prose pre {
-  @apply bg-neutral-50 dark:bg-neutral-900 rounded-lg overflow-x-auto border border-neutral-200 dark:border-neutral-900;
+  @apply overflow-x-auto rounded-xl border border-line bg-surface;
 }
 
-.prose code {
-  @apply px-1 py-0.5 rounded-lg;
+.prose :not(pre) > code {
+  @apply rounded border border-line bg-surface px-1 py-0.5 font-normal;
+  overflow-wrap: anywhere;
+}
+
+.prose code::before,
+.prose code::after {
+  content: none !important;
 }
 
 .prose pre code {
-  @apply p-0;
-  border: initial;
-  line-height: 1.5;
-}
-
-.prose code span {
-  @apply font-medium;
+  line-height: 1.6;
 }
 
 .prose img {
-  /* Don't apply styles to next/image */
-  @apply m-0;
+  @apply rounded-xl;
 }
 
-.prose h2,
-h3,
-h4 {
-  @apply font-medium tracking-tighter !important;
-}
-
-.prose strong {
-  @apply font-medium;
-}
-
-.prose > :first-child {
-  /* Override removing top margin, causing layout shift */
-  margin-top: 1.25em !important;
-  margin-bottom: 1.25em !important;
-}
-
-pre::-webkit-scrollbar {
-  display: none;
-}
-
-pre {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
-}
-
-/* Remove Safari input shadow on mobile */
-input[type='text'],
-input[type='email'] {
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-}
-
-.prose .tweet a {
-  text-decoration: inherit;
-  font-weight: 500;
-}
-
-table {
+.prose table {
   display: block;
-  max-width: fit-content;
+  max-width: 100%;
   overflow-x: auto;
-  white-space: nowrap;
 }
 
 .prose .callout > p {
-  margin: 0 !important;
-}
-
-.title {
-  text-wrap: balance;
+  margin: 0;
 }
