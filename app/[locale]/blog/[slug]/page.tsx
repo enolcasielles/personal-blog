@@ -74,7 +74,6 @@ function formatDate(date: string) {
 
 export default async function Blog({ params }) {
   const _params = await params;
-  console.log(_params);
   let post = getBlogPosts({locale: _params.locale}).find((post) => post.slug === _params.slug);
 
   if (!post) {
