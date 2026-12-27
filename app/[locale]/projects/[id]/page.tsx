@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Contact from 'app/components/contact';
+import ProjectCover from 'app/components/project-cover';
 import { projects } from 'app/data/projects';
 import { pageMetadata } from 'app/lib/site';
 import { Link } from 'i18n/navigation';
@@ -54,17 +54,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
           <p className="lead mt-5 max-w-2xl">{project.summary}</p>
         </header>
 
-        {project.images[0] && (
-          <Image
-            src={project.images[0]}
-            alt={t('coverAlt', { title: project.title })}
-            width={1800}
-            height={800}
-            priority
-            sizes="(max-width: 1152px) 100vw, 1088px"
-            className="mb-14 aspect-[9/4] w-full rounded-3xl border border-line object-cover"
-          />
-        )}
+        <ProjectCover id={project.id} className="mb-14 aspect-[9/4] sm:aspect-[4/1]" />
 
         <div className="grid gap-14 lg:grid-cols-[1fr_18rem] lg:gap-20">
           <div className="max-w-2xl space-y-12 text-lg leading-relaxed">

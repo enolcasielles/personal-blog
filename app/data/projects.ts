@@ -1,13 +1,11 @@
 export type ProjectType = 'personal' | 'client' | 'experiment';
 
-// Lo que no depende del idioma. `images` solo lleva capturas reales del
-// producto; los proyectos sin capturas se muestran sin imagen.
+// Lo que no depende del idioma. El dibujo de portada está en project-covers.ts.
 interface ProjectBase {
   id: string;
   type: ProjectType;
   order: number;
   publishedAt: string;
-  images: string[];
   technologies: string[];
   websiteUrl?: string;
   repoUrl?: string;
@@ -33,7 +31,6 @@ const base: ProjectBase[] = [
     type: 'client',
     order: 10,
     publishedAt: '2024-02-01',
-    images: ['/projects/beeping/cover-image.png'],
     technologies: ['Next.js', 'NestJS', 'TypeScript', 'MySQL', 'Aurora Serverless', 'Shopify API', 'Docker', 'Kubernetes', 'AWS'],
   },
   {
@@ -41,7 +38,6 @@ const base: ProjectBase[] = [
     type: 'client',
     order: 20,
     publishedAt: '2024-01-01',
-    images: ['/projects/airhopping/cover-image.png'],
     technologies: ['Angular', 'Flutter', 'Ionic', 'Django', 'Express', 'TypeScript', 'Python', 'Azure'],
   },
   {
@@ -49,7 +45,6 @@ const base: ProjectBase[] = [
     type: 'client',
     order: 30,
     publishedAt: '2024-03-01',
-    images: ['/projects/tappy/cover-image.png'],
     technologies: ['NestJS', 'TypeScript', 'MySQL', 'Flutter', 'Docker', 'AWS', 'Elastic Beanstalk', 'Aurora'],
   },
   {
@@ -57,7 +52,6 @@ const base: ProjectBase[] = [
     type: 'personal',
     order: 1,
     publishedAt: '2026-04-01',
-    images: [],
     technologies: ['Next.js', 'NestJS', 'TypeScript', 'React Native', 'Expo', 'PostgreSQL', 'OpenAI', 'AWS', 'Terraform'],
     websiteUrl: 'https://www.rockstardata.ai',
   },
@@ -66,7 +60,6 @@ const base: ProjectBase[] = [
     type: 'personal',
     order: 2,
     publishedAt: '2026-11-01',
-    images: [],
     technologies: ['TypeScript', 'React', 'Hono', 'PostgreSQL', 'OpenAI', 'AWS', 'Terraform', 'GitHub Actions'],
   },
   {
@@ -74,7 +67,6 @@ const base: ProjectBase[] = [
     type: 'personal',
     order: 10,
     publishedAt: '2024-05-01',
-    images: ['/projects/mooviment/mooviment_1.png'],
     technologies: ['Angular', 'React', 'Flutter', 'Wikitude', 'Express', 'WooCommerce', 'AWS Lambda'],
     websiteUrl: 'https://www.mooviment.com',
   },
@@ -83,7 +75,6 @@ const base: ProjectBase[] = [
     type: 'personal',
     order: 20,
     publishedAt: '2023-11-01',
-    images: ['/projects/moneyup/cover-image.png'],
     technologies: ['Ionic', 'Node.js', 'TypeScript', 'MongoDB', 'Azure'],
   },
   {
@@ -91,7 +82,6 @@ const base: ProjectBase[] = [
     type: 'experiment',
     order: 10,
     publishedAt: '2024-12-20',
-    images: [],
     technologies: ['Next.js', 'React Native', 'Expo', 'OpenAI', 'Kafka', 'PostgreSQL'],
     repoUrl: 'https://github.com/enolcasielles/fluento-app',
     blogUrl: '/blog/construyendo-fluento',
@@ -101,7 +91,6 @@ const base: ProjectBase[] = [
     type: 'experiment',
     order: 20,
     publishedAt: '2024-12-04',
-    images: [],
     technologies: ['Next.js', 'OpenAI', 'PostgreSQL', 'Pinecone', 'Telegram API', 'Stripe'],
     repoUrl: 'https://github.com/enolcasielles/memo-mate',
     blogUrl: '/blog/memomate',
@@ -111,7 +100,6 @@ const base: ProjectBase[] = [
     type: 'experiment',
     order: 30,
     publishedAt: '2024-04-15',
-    images: [],
     technologies: ['OpenAI', 'Next.js', 'TypeScript', 'Server-Sent Events', 'pnpm'],
     repoUrl: 'https://github.com/enolcasielles/ai-agency-typescript',
     blogUrl: '/blog/agencia-ia-proyecto-base',
@@ -121,7 +109,6 @@ const base: ProjectBase[] = [
     type: 'experiment',
     order: 40,
     publishedAt: '2024-01-15',
-    images: [],
     technologies: ['TypeScript', 'Next.js', 'NestJS', 'pnpm'],
     repoUrl: 'https://github.com/enolcasielles/next-nest-clean-arquitecture',
     blogUrl: '/blog/next-nest-clean-arquitecture',
@@ -188,7 +175,7 @@ const copy: Record<string, Record<string, ProjectCopy>> = {
     },
     atalaya: {
       title: 'Atalaya',
-      summary: 'Una plataforma para dar software a medida a empresas pequeñas y seguir mejorándolo después de la entrega.',
+      summary: 'Mi producto para empresas pequeñas: software a medida por una cuota mensual, con el mantenimiento y las mejoras incluidos.',
       role: 'Fundador',
       situation:
         'El software a medida suele salir caro porque cada proyecto empieza de cero y luego se mantiene por separado. Por eso muchas empresas pequeñas siguen con hojas de cálculo.',
@@ -334,7 +321,7 @@ const copy: Record<string, Record<string, ProjectCopy>> = {
     },
     atalaya: {
       title: 'Atalaya',
-      summary: 'A platform for giving small companies custom software and improving it long after delivery.',
+      summary: 'My product for small companies: custom software for a monthly fee, with maintenance and improvements included.',
       role: 'Founder',
       situation:
         'Custom software tends to be expensive because every project starts from scratch and is then maintained separately. That is why many small companies stay on spreadsheets.',

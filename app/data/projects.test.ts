@@ -1,6 +1,5 @@
-import { existsSync } from 'fs';
-import path from 'path';
 import { describe, expect, it } from 'vitest';
+import { projectCovers } from 'app/data/project-covers';
 import { projects } from 'app/data/projects';
 import { getBlogPosts } from 'app/db/blog';
 import { locales } from 'i18n/routing';
@@ -25,13 +24,15 @@ describe('projects', () => {
     for (const locale of locales) expect(shape(locale)).toEqual(shape(locales[0]));
   });
 
-  it('only points to images and articles that exist', () => {
+  it('only points to articles that exist', () => {
     const slugs = getBlogPosts({ locale: locales[0] }).map((post) => `/blog/${post.slug}`);
     for (const project of projects[locales[0]]) {
-      for (const image of project.images) {
-        expect(existsSync(path.join(process.cwd(), 'public', image)), image).toBe(true);
-      }
       if (project.blogUrl) expect(slugs).toContain(project.blogUrl);
     }
+  });
+
+  it('has a cover for every client project and product', () => {
+    const covered = projects[locales[0]].filter((p) => p.type !== 'experiment').map((p) => p.id);
+    expect(Object.keys(projectCovers).sort()).toEqual(covered.sort());
   });
 });

@@ -96,8 +96,7 @@
     "technologies": "Tecnologías",
     "viewWebsite": "Ver la web",
     "viewCode": "Ver el código",
-    "readMore": "Leer el artículo",
-    "coverAlt": "Capturas de {title}"
+    "readMore": "Leer el artículo"
   },
   "BlogPage": {
     "title": "Blog",

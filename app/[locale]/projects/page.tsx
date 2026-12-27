@@ -26,7 +26,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
           <h2 className="heading-2 mb-10">{t('clients')}</h2>
           <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
             {getProjects(locale, 'client').map((project) => (
-              <ProjectCard key={project.id} project={project} cover />
+              <ProjectCard key={project.id} project={project} />
             ))}
           </div>
         </div>
@@ -35,7 +35,7 @@ export default async function ProjectsPage({ params }: { params: Promise<{ local
           <h2 className="heading-2 mb-10">{t('startups')}</h2>
           <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
             {getProjects(locale, 'personal').map((project) => (
-              <ProjectCard key={project.id} project={project} cover />
+              <ProjectCard key={project.id} project={project} />
             ))}
           </div>
         </section>

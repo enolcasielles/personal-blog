@@ -10,7 +10,7 @@ import { getBlogPosts } from 'app/db/blog';
 import { contactEmail, pageMetadata } from 'app/lib/site';
 import { Link } from 'i18n/navigation';
 
-const featured = ['rockstar-data', 'atalaya', 'beeping', 'tappy'];
+const featured = ['rockstar-data', 'beeping', 'airhopping', 'tappy'];
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -93,7 +93,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
         </div>
         <div className="mt-10 grid gap-x-8 gap-y-12 md:grid-cols-2">
           {cases.map((project) => (
-            <ProjectCard key={project.id} project={project} cover />
+            <ProjectCard key={project.id} project={project} />
           ))}
         </div>
       </section>
