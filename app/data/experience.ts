@@ -17,7 +17,7 @@ export const experiences: Record<string, Experience[]> = {
       title: 'Tech lead y desarrollador full stack',
       company: 'Logixs',
       period: '2022 – abril de 2026',
-      description: 'Dirección técnica y desarrollo de software para empresas. Además de programar, coordinaba al equipo y ayudaba a crecer a sus desarrolladores.',
+      description: 'Dirección técnica y desarrollo de software para empresas. Lideré varios proyectos y entraba en otros cuando había un problema urgente que resolver.',
     },
     {
       title: 'Fundador y CTO',
@@ -55,7 +55,7 @@ export const experiences: Record<string, Experience[]> = {
       title: 'Tech lead and full stack developer',
       company: 'Logixs',
       period: '2022 – April 2026',
-      description: 'Technical leadership and software development for companies. Besides coding, I coordinated the team and mentored its developers.',
+      description: 'Technical leadership and software development for companies. I led several projects and stepped into others when there was an urgent problem to solve.',
     },
     {
       title: 'Founder and CTO',

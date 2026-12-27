@@ -168,7 +168,9 @@ const copy: Record<string, Record<string, ProjectCopy>> = {
       work: [
         'Diseñé la arquitectura que trae los datos de cada sistema, sin que el grupo cambie las herramientas que ya usa.',
         'Dirijo al equipo de desarrollo y programo con él la plataforma, tanto la web como la app móvil.',
-        'Definimos cada indicador una sola vez, para que una cifra signifique lo mismo en todos los locales.',
+        'Integré la plataforma de datos en la base de datos principal: menos sistemas que mantener y cambios mucho más rápidos.',
+        'Diseñé un motor de dashboards por configuración, para montar uno nuevo sin programarlo.',
+        'Implanté un flujo de desarrollo en el que personas y agentes de IA trabajan sobre un plan.',
         'Incorporamos asesores de IA que responden con los datos del negocio y solo con lo que cada persona tiene permiso para ver.',
       ],
       outcome: 'En producción y en desarrollo continuo. Es mi trabajo principal desde abril de 2026.',
@@ -314,7 +316,9 @@ const copy: Record<string, Record<string, ProjectCopy>> = {
       work: [
         'Designed the architecture that brings in data from each system, so the group keeps the tools it already uses.',
         'I lead the development team and build the platform with them, both the web app and the mobile app.',
-        'We define each metric only once, so a figure means the same thing in every venue.',
+        'Moved the data platform into the main database: fewer systems to maintain and much faster changes.',
+        'Designed a configuration-driven dashboard engine, so a new one can be set up without coding it.',
+        'Introduced a development workflow where people and AI agents work from a plan.',
         "We added AI advisors that answer using the business's own data, limited to what each person is allowed to see.",
       ],
       outcome: 'In production and under continuous development. It has been my main job since April 2026.',

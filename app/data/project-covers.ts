@@ -1,12 +1,14 @@
-export interface ProjectCover {
+export interface LineDrawing {
   // Trazos sobre un lienzo de 360 × 144. Los que llegan desde la izquierda
   // empiezan en x = -800 para tocar el borde en paneles más anchos.
   path: string;
+  // Segundo plano, en trazo discontinuo y tenue.
+  ghost?: string;
   // Punto en el que termina la línea, como en la de la portada.
   end: [number, number];
 }
 
-export const projectCovers: Record<string, ProjectCover> = {
+export const projectCovers: Record<string, LineDrawing> = {
   // Cajas apiladas en un almacén.
   beeping: {
     path: 'M-800 116H320M112 116V74H172V116M172 74H232V116M142 74V32H202V74M136 74V86H148V74M196 74V86H208V74M166 32V44H178V32',
@@ -43,3 +45,23 @@ export const projectCovers: Record<string, ProjectCover> = {
     end: [320, 116],
   },
 };
+
+// Dibujos de los tres casos de la home.
+export const caseCovers: LineDrawing[] = [
+  // El banco que no éramos, detrás; el negocio real, delante.
+  {
+    ghost: 'M70 116V104H186V116M80 104V62M104 104V62M128 104V62M152 104V62M176 104V62M70 62H186L128 26Z',
+    path: 'M-800 116H320M220 116V84H280V116M214 84L222 66H278L286 84ZM240 116V98H256V116',
+    end: [320, 116],
+  },
+  // Un dashboard.
+  {
+    path: 'M-800 116H320M110 116V28H250V116M110 48H250M130 116V92H146V116M158 116V76H174V116M186 116V84H202V116M214 116V62H230V116M120 38H121M130 38H131',
+    end: [320, 116],
+  },
+  // Un puente sobre el hueco que dejó la línea.
+  {
+    path: 'M-800 84H136L146 98L134 110L142 126M320 84H224L214 98L228 110L218 126M116 84V72H244V84H136M224 84H244M128 78H129M232 78H233',
+    end: [320, 84],
+  },
+];

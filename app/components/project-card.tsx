@@ -1,12 +1,13 @@
-import ProjectCover from 'app/components/project-cover';
+import LineCover from 'app/components/line-cover';
+import { projectCovers } from 'app/data/project-covers';
 import { Project } from 'app/data/projects';
 import { Link } from 'i18n/navigation';
 
 export default function ProjectCard({ project }: { project: Project }) {
   return (
     <article className="group relative">
-      <ProjectCover
-        id={project.id}
+      <LineCover
+        cover={projectCovers[project.id]}
         className="mb-5 aspect-[9/4] transition-colors duration-300 group-hover:border-accent"
       />
       <h3 className="heading-3">

@@ -3,7 +3,8 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import Contact from 'app/components/contact';
-import ProjectCover from 'app/components/project-cover';
+import LineCover from 'app/components/line-cover';
+import { projectCovers } from 'app/data/project-covers';
 import { projects } from 'app/data/projects';
 import { pageMetadata } from 'app/lib/site';
 import { Link } from 'i18n/navigation';
@@ -54,7 +55,7 @@ export default async function ProjectPage({ params }: { params: Params }) {
           <p className="lead mt-5 max-w-2xl">{project.summary}</p>
         </header>
 
-        <ProjectCover id={project.id} className="mb-14 aspect-[9/4] sm:aspect-[4/1]" />
+        <LineCover cover={projectCovers[project.id]} className="mb-14 aspect-[9/4] sm:aspect-[4/1]" />
 
         <div className="grid gap-14 lg:grid-cols-[1fr_18rem] lg:gap-20">
           <div className="max-w-2xl space-y-12 text-lg leading-relaxed">

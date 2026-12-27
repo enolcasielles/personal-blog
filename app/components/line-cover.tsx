@@ -1,9 +1,8 @@
-import { projectCovers } from 'app/data/project-covers';
+import { LineDrawing } from 'app/data/project-covers';
 
-// Portada de un proyecto: la línea de la home dibuja aquí lo que hace el
-// producto. Es decorativa; el nombre siempre va escrito al lado.
-export default function ProjectCover({ id, className = '' }: { id: string; className?: string }) {
-  const cover = projectCovers[id];
+// Portada de un proyecto o de un caso, dibujada con la línea de la home. Es
+// decorativa; el nombre siempre va escrito al lado.
+export default function LineCover({ cover, className = '' }: { cover?: LineDrawing; className?: string }) {
   if (!cover) return null;
 
   return (
@@ -12,6 +11,16 @@ export default function ProjectCover({ id, className = '' }: { id: string; class
       className={`flex items-center justify-center overflow-hidden rounded-2xl border border-line bg-surface text-accent ${className}`}
     >
       <svg viewBox="0 0 360 144" fill="none" className="h-[78%] overflow-visible">
+        {cover.ghost && (
+          <path
+            d={cover.ghost}
+            stroke="currentColor"
+            strokeWidth="1.75"
+            strokeDasharray="4 5"
+            strokeLinejoin="round"
+            opacity="0.5"
+          />
+        )}
         <path
           d={cover.path}
           stroke="currentColor"
