@@ -62,6 +62,14 @@ const base: ProjectBase[] = [
     websiteUrl: 'https://www.rockstardata.ai',
   },
   {
+    id: 'atalaya',
+    type: 'personal',
+    order: 2,
+    publishedAt: '2026-11-01',
+    images: [],
+    technologies: ['TypeScript', 'React', 'Hono', 'PostgreSQL', 'OpenAI', 'AWS', 'Terraform', 'GitHub Actions'],
+  },
+  {
     id: 'mooviment',
     type: 'personal',
     order: 10,
@@ -177,6 +185,20 @@ const copy: Record<string, Record<string, ProjectCopy>> = {
         'Incorporamos asesores de IA que responden con los datos del negocio y solo con lo que cada persona tiene permiso para ver.',
       ],
       outcome: 'En producción y en desarrollo continuo. Es mi trabajo principal desde abril de 2026.',
+    },
+    atalaya: {
+      title: 'Atalaya',
+      summary: 'Una plataforma para dar software a medida a empresas pequeñas y seguir mejorándolo después de la entrega.',
+      role: 'Fundador',
+      situation:
+        'El software a medida suele salir caro porque cada proyecto empieza de cero y luego se mantiene por separado. Por eso muchas empresas pequeñas siguen con hojas de cálculo.',
+      work: [
+        'Construí una base común de la que nace la aplicación de cada cliente y desde la que recibe las mejoras.',
+        'Separé los datos: cada cliente tiene su propia base de datos.',
+        'Diseñé el ciclo de cambios: el cliente lo pide desde su aplicación, lo prueba en un enlace y lo aprueba antes de publicarlo.',
+        'Uso agentes de IA para desarrollar, con pruebas automáticas que cada cambio debe superar.',
+      ],
+      outcome: 'En producción desde noviembre de 2026. El primer cliente es un bar de tapas que gestiona con ella sus proveedores y facturas.',
     },
     mooviment: {
       title: 'Mooviment',
@@ -309,6 +331,20 @@ const copy: Record<string, Record<string, ProjectCopy>> = {
         "We added AI advisors that answer using the business's own data, limited to what each person is allowed to see.",
       ],
       outcome: 'In production and under continuous development. It has been my main job since April 2026.',
+    },
+    atalaya: {
+      title: 'Atalaya',
+      summary: 'A platform for giving small companies custom software and improving it long after delivery.',
+      role: 'Founder',
+      situation:
+        'Custom software tends to be expensive because every project starts from scratch and is then maintained separately. That is why many small companies stay on spreadsheets.',
+      work: [
+        "Built a common base that each client's application starts from and keeps receiving improvements from.",
+        'Kept data separate: each client has its own database.',
+        'Designed the change cycle: clients request a change from their application, try it on a link and approve it before it goes live.',
+        'I use AI agents for development, with automated tests every change has to pass.',
+      ],
+      outcome: 'In production since November 2026. The first client is a tapas bar that manages its suppliers and invoices with it.',
     },
     mooviment: {
       title: 'Mooviment',

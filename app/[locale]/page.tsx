@@ -10,7 +10,7 @@ import { getBlogPosts } from 'app/db/blog';
 import { contactEmail, pageMetadata } from 'app/lib/site';
 import { Link } from 'i18n/navigation';
 
-const featured = ['rockstar-data', 'beeping', 'airhopping', 'tappy'];
+const featured = ['rockstar-data', 'atalaya', 'beeping', 'tappy'];
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
