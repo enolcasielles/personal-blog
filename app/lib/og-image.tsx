@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og';
 import { readFile } from 'fs/promises';
 import path from 'path';
+import { logoEnd, logoPath } from 'app/lib/logo';
 
 export const ogSize = { width: 1200, height: 630 };
 
@@ -26,7 +27,13 @@ export async function renderOgImage(title: string) {
           {title}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: 32 }}>
-          <div style={{ display: 'flex' }}>Enol Casielles</div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 20 }}>
+            <svg width="67" height="56" viewBox="2 6 60 50" fill="none">
+              <path d={logoPath} stroke="#a9d3c5" strokeWidth="5.5" strokeLinecap="round" />
+              <circle {...logoEnd} r="6.5" fill="#a9d3c5" />
+            </svg>
+            Enol Casielles
+          </div>
           <div style={{ display: 'flex', color: '#a9d3c5' }}>enolcasielles.com</div>
         </div>
       </div>

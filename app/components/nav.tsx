@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import Image from 'next/image';
 import { Menu, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import LanguageSwitch from 'app/components/language-switch';
+import Logo from 'app/components/logo';
 import ThemeToggle from 'app/components/theme-toggle';
 import { Link, usePathname } from 'i18n/navigation';
 
@@ -41,7 +41,7 @@ export default function Navbar() {
     >
       <div className="flex items-center justify-between gap-4">
         <Link href="/" aria-label={`Enol Casielles, ${t('home')}`} className="flex items-center gap-3">
-          <Image width={36} height={36} src="/ec-logo.svg" alt="" className="rounded-full dark:ring-1 dark:ring-line" />
+          <Logo className="h-8 w-auto text-accent" />
           <span className="font-display text-lg font-semibold tracking-tight">Enol Casielles</span>
         </Link>
 
