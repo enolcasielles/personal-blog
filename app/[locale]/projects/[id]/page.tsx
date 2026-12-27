@@ -1,195 +1,123 @@
-import { projects } from "../../../data/projects";
-import Image from "next/image";
-import { Link } from 'next-view-transitions'
-import { notFound } from "next/navigation";
-import { ExternalLink, Code2, BookOpen, ArrowLeft } from 'lucide-react';
-import { Metadata } from "next";
-import { setRequestLocale, getTranslations } from "next-intl/server";
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { ArrowLeft } from 'lucide-react';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import Contact from 'app/components/contact';
+import LineCover from 'app/components/line-cover';
+import { projectCovers } from 'app/data/project-covers';
+import { projects } from 'app/data/projects';
+import { pageMetadata } from 'app/lib/site';
+import { Link } from 'i18n/navigation';
+import { routing } from 'i18n/routing';
 
-export async function generateMetadata({
-  params,
-}): Promise<Metadata | undefined> {
-  const {id, locale} = await params;
-  const localizedProjects = projects[locale] || projects['es'];
-  let project = localizedProjects.find((p) => p.id === id);
-  if (!project) {
-    return;
-  }
+type Params = Promise<{ id: string; locale: string }>;
 
-  let ogImage = `https://www.enolcasielles.com${project.images[0]}`;
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata | undefined> {
+  const { id, locale } = await params;
+  const project = projects[locale]?.find((project) => project.id === id);
+  if (!project) return;
 
-  return {
+  return pageMetadata({
+    locale,
+    path: `/projects/${id}`,
     title: project.title,
     description: project.summary,
-    openGraph: {
-      title: project.title,
-      description: project.summary,
-      type: 'article',
-      publishedTime: project.publishedAt,
-      url: `https://www.enolcasielles.com/projects/${project.id}`,
-      images: [
-        {
-          url: ogImage,
-        },
-      ],
-    },
-    twitter: {
-      card: 'summary_large_image',
-      title: project.title,
-      description: project.summary,
-      images: [ogImage],
-    },
-  };
+  });
 }
 
-export async function generateStaticParams() {
-  const allProjects = Object.values(projects).flat();
-  return allProjects.map((p) => ({
-    id: p.id,
-  }))
+export function generateStaticParams() {
+  return projects[routing.defaultLocale].map(({ id }) => ({ id }));
 }
 
-interface Props {
-  params: Promise<{
-    id: string;
-    locale: string;
-  }>;
-}
-
-export default async function ProjectPage({ params }: Props) {
-  const {id, locale} = await params;
+export default async function ProjectPage({ params }: { params: Params }) {
+  const { id, locale } = await params;
   setRequestLocale(locale);
-  
-  const t = await getTranslations("ProjectDetail");
-  
-  const localizedProjects = projects[locale];
-  const project = localizedProjects.find((p) => p.id === id);
-  
+
+  const t = await getTranslations('ProjectDetail');
+  const project = projects[locale]?.find((project) => project.id === id);
+
   if (!project) {
     notFound();
   }
 
   return (
-    <section className="max-w-4xl mx-auto">
-      <Link 
-        href="/projects"
-        className="inline-flex items-center gap-2 mb-8 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 transition-colors group"
-      >
-        <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-        <span>{t("backToProjects")}</span>
-      </Link>
+    <>
+      <article className="container-page">
+        <header className="pb-12 pt-8 sm:pt-12">
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 py-2 text-muted transition-colors hover:text-ink"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            {t('backToProjects')}
+          </Link>
+          <h1 className="heading-1 mt-6 max-w-4xl">{project.title}</h1>
+          <p className="lead mt-5 max-w-2xl">{project.summary}</p>
+        </header>
 
-      {/* 
-      
-      */}
+        <LineCover cover={projectCovers[project.id]} className="mb-14 aspect-[9/4] sm:aspect-[4/1]" />
 
-      <div className="grid grid-cols-1 gap-8 mb-12">
-        <div className="relative h-[400px] w-full rounded-xl overflow-hidden">
-          <Image
-            src={project.images[0]}
-            alt={project.title}
-            fill
-            className="object-cover"
-            style={{viewTransitionName: `image-${project.id}`}}
-          />
+        <div className="grid gap-14 lg:grid-cols-[1fr_18rem] lg:gap-20">
+          <div className="max-w-2xl space-y-12 text-lg leading-relaxed">
+            <section>
+              <h2 className="heading-2 sm:text-3xl">{t('situation')}</h2>
+              <p className="mt-4">{project.situation}</p>
+            </section>
+            <section>
+              <h2 className="heading-2 sm:text-3xl">{t('work')}</h2>
+              <ul className="mt-4 list-disc space-y-3 pl-5 marker:text-accent">
+                {project.work.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+            {project.outcome && (
+              <section>
+                <h2 className="heading-2 sm:text-3xl">{t('outcome')}</h2>
+                <p className="mt-4">{project.outcome}</p>
+              </section>
+            )}
+          </div>
+
+          <aside className="space-y-8 self-start border-t border-line pt-8 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+            <div>
+              <h2 className="text-sm text-muted">{t('role')}</h2>
+              <p className="mt-1 font-medium">{project.role}</p>
+            </div>
+            <div>
+              <h2 className="text-sm text-muted">{t('technologies')}</h2>
+              <p className="mt-1 leading-relaxed">{project.technologies.join(', ')}</p>
+            </div>
+            {(project.websiteUrl || project.repoUrl || project.blogUrl) && (
+              <ul className="space-y-3">
+                {project.websiteUrl && (
+                  <li>
+                    <a href={project.websiteUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+                      {t('viewWebsite')}
+                    </a>
+                  </li>
+                )}
+                {project.blogUrl && (
+                  <li>
+                    <Link href={project.blogUrl} className="text-link">
+                      {t('readMore')}
+                    </Link>
+                  </li>
+                )}
+                {project.repoUrl && (
+                  <li>
+                    <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="text-link">
+                      {t('viewCode')}
+                    </a>
+                  </li>
+                )}
+              </ul>
+            )}
+          </aside>
         </div>
+      </article>
 
-        <h1 
-          className="font-bold text-5xl mt-8 tracking-tighter bg-gradient-to-r from-black to-gray-500 dark:from-white dark:to-gray-400 bg-clip-text text-transparent"
-          style={{viewTransitionName: `title-${project.id}`}}
-        >
-          {project.title}
-        </h1>
-
-        <div className="h-[2px] w-full bg-gradient-to-r from-black to-transparent dark:from-white"></div>
-
-        <div className="prose prose-neutral dark:prose-invert max-w-none">
-          <h2>{t("description")}</h2>
-          <p>{project.description}</p>
-
-          {project.customer && (
-            <>
-              <h2>{t("customer")}</h2>
-              <p>{project.customer}</p>
-            </>
-          )}
-
-          {project.jobTitle && (
-            <>
-              <h2>{t("responsibility")}</h2>
-              <p>{project.jobTitle}</p>
-            </>
-          )}
-
-          <h2>{t("technologies")}</h2>
-          <div className="flex flex-wrap gap-2 not-prose">
-            {project.technologies.map((tech) => (
-              <span
-                key={tech}
-                className="px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-full text-sm"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-
-          <h2>{t("challenges")}</h2>
-          <ul>
-            {project.challenges.map((challenge) => (
-              <li key={challenge}>{challenge}</li>
-            ))}
-          </ul>
-
-          <div className="flex flex-wrap gap-4 not-prose mt-12">
-            {project.websiteUrl && (
-              <a
-                href={project.websiteUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2 px-6 py-3 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-all hover:scale-105"
-              >
-                <ExternalLink className="w-5 h-5" />
-                <span>{t("viewWebsite")}</span>
-              </a>
-            )}
-            {project.repoUrl && (
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center gap-2 px-6 py-3 bg-gray-800 text-white rounded-lg hover:bg-gray-900 transition-all hover:scale-105"
-              >
-                <Code2/>
-                <span>{t("viewCode")}</span>
-              </a>
-            )}
-            {project.blogUrl && (
-              <Link
-                href={project.blogUrl}
-                className="group flex items-center gap-2 px-6 py-3 bg-gray-100 dark:bg-gray-800 text-gray-800 dark:text-white rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700 transition-all hover:scale-105"
-              >
-                <BookOpen className="w-5 h-5" />
-                <span>{t("readMore")}</span>
-              </Link>
-            )}
-          </div>
-        </div>
-
-        {project.images.slice(1).length > 0 && (
-          <div className="grid grid-cols-2 gap-4">
-            {project.images.slice(1).map((image, index) => (
-              <div key={index} className="relative h-48 rounded-lg overflow-hidden">
-                <Image
-                  src={image}
-                  alt={`${project.title} screenshot ${index + 2}`}
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            ))}
-          </div>
-        )}
-      </div>
-    </section>
+      <Contact />
+    </>
   );
-} 
+}

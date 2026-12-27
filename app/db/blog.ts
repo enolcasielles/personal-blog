@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { parse } from 'yaml';
 
 type Metadata = {
   title: string;
@@ -8,46 +9,30 @@ type Metadata = {
   image?: string;
 };
 
-function parseFrontmatter(fileContent: string) {
-  let frontmatterRegex = /---\s*([\s\S]*?)\s*---/;
-  let match = frontmatterRegex.exec(fileContent);
-  let frontMatterBlock = match![1];
-  let content = fileContent.replace(frontmatterRegex, '').trim();
-  let frontMatterLines = frontMatterBlock.trim().split('\n');
-  let metadata: Partial<Metadata> = {};
-
-  frontMatterLines.forEach((line) => {
-    let [key, ...valueArr] = line.split(': ');
-    let value = valueArr.join(': ').trim();
-    value = value.replace(/^['"](.*)['"]$/, '$1'); // Remove quotes
-    metadata[key.trim() as keyof Metadata] = value;
-  });
-
-  return { metadata: metadata as Metadata, content };
+function parseFrontmatter(fileContent: string): { metadata: Metadata; content: string } {
+  const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(fileContent);
+  if (!match) throw new Error('Missing frontmatter');
+  return {
+    metadata: parse(match[1]),
+    content: fileContent.slice(match[0].length).trim(),
+  };
 }
 
-function getMDXFiles(dir) {
-  return fs.readdirSync(dir).filter((file) => path.extname(file) === '.mdx');
-}
+export type BlogPost = {
+  slug: string;
+  metadata: Metadata;
+  content: string;
+};
 
-function readMDXFile(filePath) {
-  let rawContent = fs.readFileSync(filePath, 'utf-8');
-  return parseFrontmatter(rawContent);
-}
-
-function getMDXData(dir) {
-  let mdxFiles = getMDXFiles(dir);
-  return mdxFiles.map((file) => {
-    let { metadata, content } = readMDXFile(path.join(dir, file));
-    let slug = path.basename(file, path.extname(file));
-    return {
-      metadata,
-      slug,
-      content,
-    };
-  });
-}
-
-export function getBlogPosts({locale}: {locale: string}) {
-  return getMDXData(path.join(process.cwd(), 'content', locale));
+// Del más reciente al más antiguo.
+export function getBlogPosts({ locale }: { locale: string }): BlogPost[] {
+  const dir = path.join(process.cwd(), 'content', locale);
+  return fs
+    .readdirSync(dir)
+    .filter((file) => path.extname(file) === '.mdx')
+    .map((file) => ({
+      slug: path.basename(file, '.mdx'),
+      ...parseFrontmatter(fs.readFileSync(path.join(dir, file), 'utf-8')),
+    }))
+    .sort((a, b) => Date.parse(b.metadata.publishedAt) - Date.parse(a.metadata.publishedAt));
 }

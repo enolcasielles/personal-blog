@@ -1,19 +1,17 @@
 import Image from 'next/image';
 
+// Fondo blanco también en modo oscuro: los logos oficiales llevan texto oscuro.
 export default function EUFundsBanner() {
   return (
-    <div className=" text-white p-6 rounded-lg mb-8">
-      <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-        <div className="flex-1 w-full">
-          <div className="flex gap-4 items-center w-full">
-            <img
-              src="/kit_digital.png"
-              alt="Next Generation EU"
-              className="object-contain w-full"
-            />
-          </div>
-        </div>
-      </div>
+    <div className="mb-8 rounded-2xl bg-white p-6">
+      <Image
+        src="/kit_digital.png"
+        alt="Programa Kit Digital, financiado por la Unión Europea (NextGenerationEU), Gobierno de España, Red.es y Plan de Recuperación, Transformación y Resiliencia"
+        width={3252}
+        height={303}
+        sizes="(max-width: 896px) 100vw, 848px"
+        className="h-auto w-full"
+      />
     </div>
   );
-} 
+}

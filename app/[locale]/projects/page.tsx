@@ -1,95 +1,57 @@
-import { projects } from "../../data/projects";
-import Image from "next/image";
-import { Link } from 'next-view-transitions'
-import PageTitle from "app/components/page-title";
-import ProjectCard from "app/components/project-card";
-import { setRequestLocale, getTranslations } from "next-intl/server";
+import type { Metadata } from 'next';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
+import Contact from 'app/components/contact';
+import PageHeader from 'app/components/page-header';
+import ProjectCard from 'app/components/project-card';
+import { getProjects } from 'app/data/projects';
+import { pageMetadata } from 'app/lib/site';
 
-export const metadata = {
-  title: 'Proyectos',
-  description: 'Proyectos de desarrollo web que he realizado.',
-};
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: 'Metadata' });
+  return pageMetadata({ locale, path: '/projects', title: t('projectsTitle'), description: t('projectsDescription') });
+}
 
-export default async function ProjectsPage({params}: {params: Promise<{locale: string}>}) {
-  const {locale} = await params;
+export default async function ProjectsPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
   setRequestLocale(locale);
-  
-  const t = await getTranslations("ProjectsPage");
-  
-  const localizedProjects = projects[locale];
-  const personalProjects = localizedProjects.filter(project => project.type === 'personal').sort((a, b) => a.order - b.order);
-  const clientProjects = localizedProjects.filter(project => project.type === 'client').sort((a, b) => a.order - b.order);
-  const experimentProjects = localizedProjects.filter(project => project.type === 'experiment').sort((a, b) => a.order - b.order);
+
+  const t = await getTranslations('ProjectsPage');
 
   return (
-    <section className="max-w-4xl mx-auto">
-      <PageTitle 
-        title={t("title")}
-        description={t("description")}
-      />
+    <>
+      <div className="container-page space-y-20 sm:space-y-28">
+        <div>
+          <PageHeader title={t('title')} lead={t('description')} />
+          <h2 className="heading-2 mb-10">{t('clients')}</h2>
+          <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
+            {getProjects(locale, 'client').map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        </div>
 
-      {/* Tabs */}
-      <div className="hidden md:flex space-x-4 mb-8">
-        <a 
-          href="#personal"
-          className="group inline-flex items-center px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-        >
-          {t("startups")} ({personalProjects.length})
-        </a>
-        <a 
-          href="#experiment"
-          className="group inline-flex items-center px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-        >
-          {t("experiments")} ({experimentProjects.length})
-        </a>
-        <a 
-          href="#client"
-          className="group inline-flex items-center px-4 py-2 rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-        >
-          {t("clients")} ({clientProjects.length})
-        </a>
+        <section>
+          <h2 className="heading-2 mb-10">{t('startups')}</h2>
+          <div className="grid gap-x-8 gap-y-12 md:grid-cols-2">
+            {getProjects(locale, 'personal').map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        </section>
+
+        <section>
+          <h2 className="heading-2">{t('experiments')}</h2>
+          <p className="mt-3 text-lg text-muted">{t('experimentsDescription')}</p>
+          <div className="mt-6 grid gap-x-8 gap-y-4 md:grid-cols-2">
+            {getProjects(locale, 'experiment').map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
+          </div>
+        </section>
       </div>
 
-      {/* Projects Grid */}
-
-      <h2 className="text-2xl font-bold mb-8" id="personal">{t("startups")}</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-        {personalProjects.map((project) => (
-          <Link 
-            href={`/projects/${project.id}`} 
-            key={project.id}
-            className="group"
-          >
-            <ProjectCard project={project} />
-          </Link>
-        ))}
-      </div>
-
-      <h2 className="text-2xl font-bold mb-8" id="experiment">{t("experiments")}</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-        {experimentProjects.map((project) => (
-          <Link 
-            href={`/projects/${project.id}`} 
-            key={project.id}
-            className="group"
-          >
-            <ProjectCard project={project} />
-          </Link>
-        ))}
-      </div>
-
-      <h2 className="text-2xl font-bold mb-8" id="client">{t("clients")}</h2>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {clientProjects.map((project) => (
-          <Link 
-            href={`/projects/${project.id}`} 
-            key={project.id}
-            className="group"
-          >
-            <ProjectCard project={project} />
-          </Link>
-        ))}
-      </div>
-    </section>
+      <Contact />
+    </>
   );
-} 
+}

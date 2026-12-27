@@ -1,52 +1,132 @@
 {
-  "HomePage": {
-    "title": "Software Engineer",
-    "description1": "Software engineer with over 10 years of experience in full-stack development and technical project leadership. My career combines the implementation of complex software solutions with continuous training in emerging technologies. Closely linked to the startup ecosystem, where I have founded and developed successful projects such as",
-    "moovimentLink": "mooviment.com",
-    "description1End": ", applying cutting-edge technologies to create innovative products that generate real value for users.",
-    "description2": "I specialize in designing robust architectures that integrate modern development technologies, following best practices for building high-quality products. My experience spans all phases of the development lifecycle, from initial strategic planning to deployment and production maintenance.",
-    "exploreContent": "Explore my content",
-    "blogTitle": "Blog",
-    "blogDescription": "Articles about web development, emerging technologies, and any interesting learning I find.",
-    "blogButton": "View articles",
+  "Metadata": {
+    "siteTitle": "Enol Casielles: technical decisions and software in production",
+    "siteDescription": "I help you decide what technology your company needs, and I build it. 12 years creating products as a founder, CTO and developer.",
+    "howTitle": "How I work",
+    "howDescription": "I learn where your company stands, we decide what to build, I build it with your team and leave it running.",
     "projectsTitle": "Projects",
-    "projectsDescription": "Discover the projects I've been working on, from web applications to some AI experiments.",
-    "projectsButton": "View projects"
-  },
-  "ExperienceTimeline": {
-    "title": "Professional Experience",
-    "description": "Below, you can see my professional experience in the technology sector."
-  },
-  "CertificationsSection": {
-    "title": "Certifications and Courses",
-    "description": "Continuous training and certifications that have contributed to my professional growth.",
-    "viewCertificate": "View certification",
-    "viewCourse": "View course"
+    "projectsDescription": "Logistics, travel, hospitality and finance: what each company needed and what I built.",
+    "blogTitle": "Blog",
+    "blogDescription": "Articles on software development, architecture and artificial intelligence.",
+    "aboutTitle": "About",
+    "aboutDescription": "The background of Enol Casielles: founder, CTO and developer with 12 years creating products."
   },
   "Navbar": {
+    "home": "Home",
+    "how": "How I work",
+    "projects": "Projects",
     "blog": "Blog",
-    "projects": "Projects"
+    "about": "About",
+    "contact": "Get in touch",
+    "menu": "Menu",
+    "skip": "Skip to content",
+    "language": "Language",
+    "theme": "Switch between light and dark theme"
+  },
+  "HomePage": {
+    "title": "I help you decide what technology your company needs. Then I build it.",
+    "lead": "I've spent 12 years creating products as a founder, CTO and developer. I step in when the technical challenge matters and getting it wrong is expensive.",
+    "contact": "Get in touch",
+    "how": "How I work",
+    "photoAlt": "Portrait of Enol Casielles",
+    "stepsTitle": "From tangled to working",
+    "helpTitle": "How I can help",
+    "help1Title": "Architecture decisions",
+    "help1Text": "What to build, what to rebuild and what to leave alone. With the options on the table and what you gain and lose with each.",
+    "help2Title": "Product, data and AI",
+    "help2Text": "Integrations, pipelines, dashboards and agents, from the first version until they're in production.",
+    "help3Title": "Teams that build with AI",
+    "help3Text": "A way of working where nothing gets coded without a plan and people stay in control of what the agents do.",
+    "casesTitle": "The best architecture is the one your company needs now. Not the one a bank would need.",
+    "casesLink": "See all projects",
+    "aboutTitle": "12 years building products",
+    "aboutText": "I've founded companies, led teams and I still write code. Today I'm CTO and co-founder of RockStar Data, where we work with data and AI agents for restaurant groups.",
+    "aboutLink": "My background",
+    "blogTitle": "Latest articles",
+    "blogLink": "Go to the blog",
+    "casesText": "Sometimes you have to rebuild everything. Sometimes you just remove what's in the way. And sometimes a patch is the answer. Knowing which is my job.",
+    "case1Title": "We weren't a bank",
+    "case1Text": "We had a data platform built for a scale we didn't need, and every change cost too much. I proposed moving it into the main database, with almost everyone against it. Infrastructure now costs a fraction of what it did, with no loss of performance.",
+    "case1Where": "RockStar Data",
+    "case2Title": "From weeks to minutes",
+    "case2Text": "Building a new dashboard from existing data could take several weeks. I designed an engine where dashboards are defined by configuration, and an AI agent that is an expert in that system. Now it takes minutes.",
+    "case2Where": "RockStar Data",
+    "case3Title": "Sometimes you need a patch",
+    "case3Text": "An AI agent system was far too slow, and there was no time to rebuild it. I found a way to cache the heaviest part. The demo went well and the project moved forward.",
+    "case3Where": "AI project for a client"
+  },
+  "Steps": {
+    "step1Title": "I step in and learn",
+    "step1Text": "I look at the business before the code: where it stands, what it needs and what's holding it back. I talk to those who decide and those who do the work.",
+    "step2Title": "We decide, I build",
+    "step2Text": "I explain the options and what each one costs. We choose, and I build it with your team in small releases.",
+    "step3Title": "It keeps running",
+    "step3Text": "In production, with controlled access and alerts if something fails. Your team knows how to use it and doesn't depend on me."
+  },
+  "HowPage": {
+    "title": "Decide well first. Then build",
+    "lead": "You pay for a bad technical decision for years: in money, in speed and in things you can no longer change. That's why I start by understanding your company, not by choosing tools.",
+    "getLabel": "What you get",
+    "step1Text": "I talk to those who decide and those who do the work. I review what you already have and look for what is really holding you back, which often isn't what it seemed. Sometimes the answer is that you don't need to build anything, and I'll tell you that too.",
+    "step1Get": "A reasoned decision: what to do, what not to do, in what order and why.",
+    "step2Text": "Everything starts from a plan that both the business and the technical team understand. With it we first build a small part that is already useful by itself, and what we learn from using it decides the next step.",
+    "step2Get": "Software the team uses from the first releases, not a demo at the end.",
+    "step3Text": "Getting to production is part of the job, not an extra. I leave automated deployments, backups, alerts and the documentation your team needs to carry on without me.",
+    "step3Get": "A working solution, with the code in your hands and someone on your team who can maintain it.",
+    "safeTitle": "Safe from day one",
+    "safe1Title": "Minimal access",
+    "safe1Text": "Every person and every system sees only what they need. That includes me.",
+    "safe2Title": "Reversible changes",
+    "safe2Text": "Every change is reviewed and tested before release, and can be undone.",
+    "safe3Title": "AI with a plan",
+    "safe3Text": "I work with AI agents every day, always from a plan and with a person reviewing. An agent never makes decisions alone that can't be corrected.",
+    "fitTitle": "When I'm not the best choice",
+    "fit1": "If an existing product solves your problem, I'll tell you which one and save you the development.",
+    "fit2": "If nobody at your company can spare some time each week, the solution won't fit.",
+    "fit3": "If you want someone to work through a closed list of tasks, other profiles suit you better."
+  },
+  "Contact": {
+    "title": "What technical decision is on your table?",
+    "text": "Tell me where your company stands, what you want to achieve and what's in the way. I'll tell you whether I can help and where I'd start."
   },
   "ProjectsPage": {
     "title": "Projects",
-    "description": "Some of the projects I've worked on in recent years",
-    "startups": "Launched Startups",
-    "experiments": "Experiments",
-    "clients": "Client Work"
+    "description": "What each company needed and what I built.",
+    "clients": "For companies",
+    "startups": "Companies and products I've created",
+    "experiments": "Personal projects",
+    "experimentsDescription": "Where I test ideas and technology before recommending them."
   },
   "ProjectDetail": {
-    "backToProjects": "Back to projects",
-    "description": "Description",
-    "customer": "Client",
-    "responsibility": "Responsibility",
+    "backToProjects": "All projects",
+    "situation": "The situation",
+    "work": "What I did",
+    "outcome": "How it turned out",
+    "role": "My role",
     "technologies": "Technologies",
-    "challenges": "Challenges",
-    "viewWebsite": "View website",
-    "viewCode": "View code",
-    "readMore": "Read more"
+    "viewWebsite": "Visit the website",
+    "viewCode": "See the code",
+    "readMore": "Read the article"
   },
   "BlogPage": {
     "title": "Blog",
-    "description": "Articles about web development, emerging technologies, and digital product creation"
+    "description": "What I learn building software: architecture, tools and artificial intelligence.",
+    "backToBlog": "All articles"
+  },
+  "AboutPage": {
+    "title": "I decide, I build and I stay until it works",
+    "lead1": "I've spent 12 years creating products, almost always from scratch. I've been a founder, a CTO and a developer, sometimes all at once.",
+    "lead2": "Being in all three places taught me that the right technology depends on where each company stands. I've removed very powerful systems because they were slowing the business down, I've rebuilt entire products, and I've also patched things to make a deadline.",
+    "experienceTitle": "Experience",
+    "educationTitle": "Training",
+    "educationText": "I trained as a civil engineer and became a developer by choice. These are some of the courses I've taken since."
+  },
+  "Footer": {
+    "email": "Email"
+  },
+  "NotFound": {
+    "title": "This page doesn't exist",
+    "text": "The link may be old, or the address may have a typo.",
+    "link": "Back to home"
   }
 }

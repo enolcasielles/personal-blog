@@ -14,6 +14,8 @@ describe('getBlogPosts', () => {
       for (const post of getBlogPosts({ locale })) {
         expect(post.metadata.title, `${locale}/${post.slug} title`).toBeTruthy();
         expect(post.metadata.summary, `${locale}/${post.slug} summary`).toBeTruthy();
+        // A YAML block scalar read by a naive parser leaves just its marker.
+        expect(post.metadata.summary, `${locale}/${post.slug} summary`).not.toMatch(/^[>|][+-]?$/);
         // The blog index sorts on this, so an unparseable date silently
         // scrambles the ordering rather than throwing.
         expect(

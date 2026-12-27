@@ -1,19 +1,26 @@
+import type { MetadataRoute } from 'next';
+import { projects } from 'app/data/projects';
 import { getBlogPosts } from 'app/db/blog';
-import { locales } from 'i18n/routing';
+import { languageAlternates, localizedUrl } from 'app/lib/site';
+import { locales, routing } from 'i18n/routing';
 
-export default async function sitemap() {
-  const blogs: {url: string, lastModified: string}[] = [];
-  for (const locale of locales) {
-    blogs.push(...getBlogPosts({locale: locale}).map((post) => ({
-      url: `https://www.enolcasielles.com/blog/${post.slug}`,
+// Las páginas de /services no se incluyen a propósito: siguen publicadas para
+// el programa Kit Digital, pero no forman parte de la web pública.
+export default function sitemap(): MetadataRoute.Sitemap {
+  const pages: { path: string; lastModified?: string }[] = [
+    ...['', '/how-i-work', '/projects', '/blog', '/about'].map((path) => ({ path })),
+    ...projects[routing.defaultLocale].map((project) => ({ path: `/projects/${project.id}` })),
+    ...getBlogPosts({ locale: routing.defaultLocale }).map((post) => ({
+      path: `/blog/${post.slug}`,
       lastModified: post.metadata.publishedAt,
-    })));
-  }
+    })),
+  ];
 
-  let routes = ['', '/blog', '/projects'].map((route) => ({
-    url: `https://www.enolcasielles.com${route}`,
-    lastModified: new Date().toISOString().split('T')[0],
-  }));
-
-  return [...routes, ...blogs];
+  return pages.flatMap(({ path, lastModified }) =>
+    locales.map((locale) => ({
+      url: localizedUrl(locale, path),
+      lastModified,
+      alternates: { languages: languageAlternates(path) },
+    })),
+  );
 }

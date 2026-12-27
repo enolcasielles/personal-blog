@@ -1,51 +1,79 @@
-"use client";
+'use client';
 
-import { Link } from '../../i18n/navigation';
-import ThemeModeSelector from './theme-mode-selector';
-import LanguageSelector from './language-selector';
-import Image from 'next/image';
+import { useEffect, useState } from 'react';
+import { Menu, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import LanguageSwitch from 'app/components/language-switch';
+import Logo from 'app/components/logo';
+import ThemeToggle from 'app/components/theme-toggle';
+import { Link, usePathname } from 'i18n/navigation';
 
-export function Navbar() {
+const items = [
+  { path: '/how-i-work', key: 'how' },
+  { path: '/projects', key: 'projects' },
+  { path: '/blog', key: 'blog' },
+  { path: '/about', key: 'about' },
+];
+
+export default function Navbar() {
   const t = useTranslations('Navbar');
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
 
-  const navItems = [
-    { path: '/blog', key: 'blog' },
-    { path: '/projects', key: 'projects' },
-  ];
+  useEffect(() => setOpen(false), [pathname]);
+
+  const links = items.map(({ path, key }) => (
+    <Link
+      key={path}
+      href={path}
+      onClick={() => setOpen(false)}
+      aria-current={pathname.startsWith(path) ? 'page' : undefined}
+      className="py-2 text-muted underline-offset-8 transition-colors hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-accent aria-[current=page]:decoration-2"
+    >
+      {t(key)}
+    </Link>
+  ));
 
   return (
-    <aside className="-ml-[8px] mb-16 tracking-tight">
-      <div className="lg:sticky lg:top-20">
-        <nav
-          className="flex flex-row justify-between items-center relative px-0 pb-0 fade md:overflow-auto scroll-pr-6 md:relative"
-          id="nav"
-        >
-          <Link href="/">
-            <div className='flex items-center gap-4'>
-              <Image width={40} height={40} src="/ec-logo.svg" alt="ec-logo" className='rounded-full'/>
-              <span className='hidden md:block font-bold text-2xl'>Enol Casielles</span>
-            </div>
-          </Link>
-          <div className='flex flex-row items-center gap-4'>
-            <div className="flex flex-row space-x-0">
-              {navItems.map(({ path, key }) => {
-                return (
-                  <Link
-                    key={path}
-                    href={path}
-                    className="transition-all hover:text-blue-400 flex align-middle relative py-1 px-2"
-                  >
-                    {t(key)}
-                  </Link>
-                );
-              })}
-            </div>
-            <LanguageSelector />
-            <ThemeModeSelector />
-          </div>
+    <header
+      className="container-page relative z-10 py-5"
+      onKeyDown={(event) => event.key === 'Escape' && setOpen(false)}
+    >
+      <div className="flex items-center justify-between gap-4">
+        <Link href="/" aria-label={`Enol Casielles, ${t('home')}`} className="flex items-center gap-3">
+          <Logo className="h-8 w-auto text-accent" />
+          <span className="font-display text-lg font-semibold tracking-tight">Enol Casielles</span>
+        </Link>
+
+        <nav aria-label={t('menu')} className="hidden items-center gap-7 md:flex">
+          {links}
         </nav>
+
+        <div className="flex items-center gap-1">
+          <LanguageSwitch />
+          <ThemeToggle />
+          <button
+            type="button"
+            onClick={() => setOpen(!open)}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={t('menu')}
+            className="grid h-10 w-10 place-items-center rounded-full md:hidden"
+          >
+            {open ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          </button>
+        </div>
       </div>
-    </aside>
+
+      {open && (
+        <nav
+          id="mobile-menu"
+          aria-label={t('menu')}
+          className="absolute inset-x-5 top-full flex flex-col rounded-2xl border border-line bg-surface px-5 py-3 text-lg shadow-lg md:hidden"
+        >
+          {links}
+        </nav>
+      )}
+    </header>
   );
 }

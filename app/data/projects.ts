@@ -1,484 +1,428 @@
-export interface Project {
+export type ProjectType = 'personal' | 'client' | 'experiment';
+
+// Lo que no depende del idioma. El dibujo de portada está en project-covers.ts.
+interface ProjectBase {
   id: string;
+  type: ProjectType;
   order: number;
   publishedAt: string;
-  title: string;
-  summary: string;
-  description: string;
-  images: string[];
-  customer?: string;
-  type: 'personal' | 'client' | 'experiment';
-  jobTitle?: string;
   technologies: string[];
-  challenges: string[];
   websiteUrl?: string;
   repoUrl?: string;
   blogUrl?: string;
 }
 
-export const projects: Record<string, Project[]> = {
-  es: [
+interface ProjectCopy {
+  title: string;
+  summary: string;
+  role: string;
+  situation: string;
+  work: string[];
+  // Qué cambió o en qué estado está. Solo hechos comprobables: si no hay
+  // dato, se deja fuera y la página omite el bloque.
+  outcome?: string;
+}
+
+export type Project = ProjectBase & ProjectCopy;
+
+const base: ProjectBase[] = [
   {
-    id: "hexagonal-monorepo",
-    order: 100,
-    publishedAt: "2024-01-15",
-    title: "Arquitectura Hexagonal en Monorepo",
-    summary: "Implementación experimental de arquitectura hexagonal en un monorepo TypeScript, integrando Next.js y NestJS con separación clara de capas y responsabilidades",
-    description: "Proyecto experimental que explora la implementación práctica de la arquitectura hexagonal (ports and adapters) en un entorno de monorepo moderno. El proyecto demuestra cómo estructurar aplicaciones empresariales complejas mediante la separación de capas en paquetes independientes, facilitando la mantenibilidad y el testing. La arquitectura incluye una aplicación web en Next.js y una API REST en NestJS, ambas compartiendo lógica de dominio común a través de paquetes internos. El monorepo, gestionado con pnpm, implementa prácticas avanzadas de desarrollo como workspaces o build optimizado, proporcionando un ejemplo práctico de cómo aplicar principios SOLID y Clean Architecture en aplicaciones TypeScript modernas.",
-    images: ["/projects/hexagonal-monorepo/cover-image.png"],
-    customer: "Proyecto Personal",
-    type: 'experiment',
-    technologies: [
-      "TypeScript",
-      "Next.js",
-      "NestJS",
-      "pnpm",
-      "Clean Architecture",
-      "Monorepo",
-      "REST API"
-    ],
-    challenges: [
-      "Diseño e implementación de una estructura de monorepo que facilita la separación de capas según los principios de la arquitectura hexagonal",
-      "Desarrollo de paquetes compartidos para lógica de dominio, casos de uso e interfaces de puertos y adaptadores",
-      "Implementación de inyección de dependencias y inversión de control manteniendo el código desacoplado y testeable",
-      "Configuración de un sistema de build optimizado que gestiona eficientemente las dependencias entre paquetes",
-    ],
-    repoUrl: "https://github.com/enolcasielles/next-nest-clean-arquitecture",
-    blogUrl: "/blog/next-nest-clean-arquitecture"
-  },
-  {
-    id: "moneyup",
-    order: 100,
-    publishedAt: "2023-11-01",
-    title: "MoneyUp",
-    summary: "Aplicación fintech innovadora que actúa como coach financiero personal, ayudando a los usuarios a alcanzar sus metas de ahorro mediante integración bancaria y análisis inteligente",
-    description: "MoneyUp representa una innovación en el sector fintech, funcionando como un coach financiero digital que ayuda a los usuarios a alcanzar sus objetivos de ahorro de manera inteligente y automatizada. La aplicación se integra de forma segura con las cuentas bancarias del usuario para monitorizar en tiempo real los movimientos y saldos, implementando un sistema de 'ahorro virtual' que aparta y gestiona fondos de manera inteligente según las metas establecidas. La plataforma utiliza análisis de datos avanzado para optimizar las estrategias de ahorro, adaptándose a los patrones de gasto y capacidad financiera de cada usuario, todo ello manteniendo los más altos estándares de seguridad en el manejo de datos financieros sensibles.",
-    images: ["/projects/moneyup/cover-image.png"],
-    customer: "MoneyUp",
-    type: 'personal',
-    jobTitle: "Co-fundador & CTO",
-    technologies: [
-      "Ionic",
-      "Node.js",
-      "MongoDB",
-      "TypeScript",
-      "Azure",
-      "Banking APIs",
-      "REST API",
-      "Wordpress"
-    ],
-    challenges: [
-      "Desarrollo de integraciones seguras con APIs bancarias para la sincronización de datos financieros en tiempo real",
-      "Implementación de un sistema de virtualización de ahorros que permite la gestión inteligente de objetivos financieros",
-      "Diseño de una arquitectura robusta que garantiza la seguridad y privacidad de los datos financieros sensibles",
-      "Creación de algoritmos de análisis para optimizar estrategias de ahorro basadas en patrones de gasto",
-      "Desarrollo de una interfaz móvil intuitiva que simplifica la gestión financiera personal",
-      "Implementación de un sistema de notificaciones inteligentes para mantener a los usuarios comprometidos con sus objetivos",
-      "Integración de sistemas de procesamiento de pagos y transferencias bancarias seguras"
-    ],
-  },
-  {
-    id: "beeping",
-    order: 40,
-    publishedAt: "2024-02-01",
-    title: "Beeping",
-    summary: "Plataforma integral de gestión logística que optimiza operaciones de picking y fulfillment para e-commerce mediante integración con Shopify",
-    description: "Solución empresarial avanzada diseñada para optimizar las operaciones de un centro logístico especializado en servicios de picking para e-commerce. El sistema implementa una arquitectura multiusuario que gestiona diferentes roles y niveles de acceso, facilitando la coordinación entre administradores, tiendas online y operarios de almacén. La plataforma se integra de manera nativa con la API de Shopify, permitiendo la sincronización en tiempo real de pedidos y automatizando los flujos de trabajo del almacén. La arquitectura del sistema está construida sobre tecnologías modernas y desplegada en una infraestructura cloud robusta y escalable, garantizando alta disponibilidad y rendimiento óptimo incluso en períodos de alta demanda.",
-    images: ["/projects/beeping/cover-image.png"],
-    customer: "Almacén Logístico",
+    id: 'beeping',
     type: 'client',
-    jobTitle: "Full Stack Developer",
-    technologies: [
-      "Next.js",
-      "NestJS",
-      "MySQL",
-      "TypeScript",
-      "Kubernetes",
-      "AWS",
-      "Aurora Serverless",
-      "Shopify API",
-      "Docker",
-      "REST API"
-    ],
-    challenges: [
-      "Diseño e implementación de una arquitectura multiusuario con gestión avanzada de roles y permisos",
-      "Desarrollo de una integración robusta con la API de Shopify para sincronización de pedidos y gestión de inventario",
-      "Implementación de un sistema de gestión de almacén optimizado para operaciones de picking y fulfillment",
-      "Creación de interfaces específicas y flujos de trabajo adaptados para cada tipo de usuario (administrador, tienda, operario)",
-      "Despliegue y gestión de la infraestructura en un cluster de Kubernetes en AWS, garantizando alta disponibilidad",
-      "Implementación de una arquitectura de base de datos escalable utilizando Aurora Serverless para optimizar costes y rendimiento",
-      "Desarrollo de un sistema de reporting y analytics para seguimiento de KPIs logísticos y rendimiento operacional"
-    ],
-  },
-  {
-    id: "tappy",
-    order: 60,
-    publishedAt: "2024-03-01",
-    title: "Tappy",
-    summary: "Sistema IoT innovador que revoluciona la experiencia de servicio de cerveza mediante una plataforma automatizada y una app móvil intuitiva",
-    description: "Tappy representa una solución pionera en el sector de la hostelería que transforma la experiencia tradicional de servir cerveza mediante un sistema IoT avanzado. La plataforma integra hardware especializado con una robusta infraestructura backend y una aplicación móvil intuitiva, permitiendo a los usuarios servirse su propia cerveza de manera automatizada. El sistema incluye gestión de usuarios, control de consumo, integración con sistemas de pago y monitorización en tiempo real del estado de los grifos, todo ello respaldado por una arquitectura cloud altamente disponible y escalable en AWS. La infraestructura utiliza servicios gestionados como Elastic Beanstalk para el despliegue de aplicaciones, Aurora para la base de datos, S3 para el almacenamiento y SES para las comunicaciones por email.",
-    images: ["/projects/tappy/cover-image.png"],
-    customer: "Tappy",
-    type: 'client',
-    jobTitle: "Lead Backend Developer",
-    technologies: ["NestJS", "MySQL", "Flutter", "TypeScript", "Docker", "AWS", "Elastic Beanstalk", "Aurora", "S3", "SES", "REST API"],
-    challenges: [
-      "Diseño e implementación de una arquitectura backend robusta y escalable utilizando NestJS y MySQL",
-      "Desarrollo de un sistema de autenticación y autorización seguro para el control de acceso a los grifos",
-      "Implementación de una API REST para la comunicación en tiempo real entre la aplicación móvil y los dispositivos IoT",
-      "Integración de sistemas de pago y gestión de transacciones para el control del consumo",
-      "Supervisión y contribución al desarrollo de la aplicación móvil Flutter, asegurando la correcta integración con el backend",
-      "Implementación de un sistema de monitorización y diagnóstico para el mantenimiento preventivo de los dispositivos",
-      "Arquitectura e implementación de una infraestructura cloud en AWS utilizando servicios gestionados como Elastic Beanstalk, Aurora, S3, SES",
-      "Configuración de pipelines de CI/CD para automatizar despliegues y garantizar la calidad del código"
-    ],
-  },
-  {
-    id: "airhopping",
-    order: 80,
-    publishedAt: "2024-01-01",
-    title: "Airhopping",
-    summary: "Plataforma innovadora de viajes multidestino que revoluciona la planificación de itinerarios mediante tecnología web y móvil avanzada",
-    description: "Airhopping representa una innovación en el sector turístico, ofreciendo una plataforma integral para la planificación y reserva de viajes multidestino. El proyecto abarca múltiples soluciones tecnológicas: una plataforma web para usuarios finales, un sofisticado panel de operaciones para la gestión interna, y aplicaciones móviles nativas que facilitan la experiencia del viajero. La arquitectura del sistema evoluciona constantemente para incorporar las últimas tecnologías y mejorar la experiencia del usuario, destacando la migración exitosa de la aplicación móvil de Ionic a Flutter para optimizar el rendimiento y la experiencia de usuario.",
-    images: ["/projects/airhopping/cover-image.png"],
-    customer: "Airhopping",
-    type: 'client',
-    jobTitle: "Frontend & Mobile Developer",
-    technologies: [
-      "Angular",
-      "Flutter",
-      "Ionic",
-      "Django",
-      "Express",
-      "TypeScript",
-      "Python",
-      "JavaScript",
-      "SCSS",
-      "REST API",
-      "Azure"
-    ],
-    challenges: [
-      "Desarrollo e implementación de la primera versión de la plataforma web con Angular, estableciendo la base de la experiencia de usuario",
-      "Diseño y desarrollo de un panel de operaciones para la gestión interna de viajes y reservas",
-      "Creación de la primera versión de la aplicación móvil utilizando Ionic, permitiendo una rápida entrada al mercado móvil",
-      "Liderazgo y ejecución de la migración de la aplicación móvil a Flutter, mejorando significativamente el rendimiento y la experiencia de usuario",
-      "Implementación de funcionalidades backend específicas utilizando Django, contribuyendo a la arquitectura general del sistema"
-    ],
-  },
-  {
-    id: "fluento",
     order: 10,
-    publishedAt: "2024-12-20",
-    title: "Fluento",
-    summary: "Aplicación móvil innovadora que revoluciona el aprendizaje del inglés mediante IA y traducción inversa",
-    description: "Fluento representa una innovación en el campo del aprendizaje de idiomas, combinando metodologías probadas con tecnología de vanguardia. La aplicación implementa el método de traducción inversa, respaldado por IA avanzada, donde los usuarios traducen frases del español al inglés recibiendo feedback instantáneo y personalizado. Este enfoque no solo mejora la precisión gramatical y el vocabulario, sino que también desarrolla la intuición lingüística natural del usuario. La aplicación incorpora un sistema de aprendizaje adaptativo, basado en Anki, que ajusta la frecuencia de los ejercicios según el progreso individual, maximizando así la eficiencia del aprendizaje.",
-    images: ["/projects/fluento/cover-image.png"],
-    customer: "Proyecto Personal",
-    type: 'experiment',
-    technologies: ["NextJS", "React Native", "Expo", "OpenAI", "TypeScript", "Kafka", "PostgreSQL"],
-    challenges: [
-      "Desarrollo de un sistema de evaluación basado en IA que analiza múltiples aspectos lingüísticos: gramática, vocabulario, naturalidad y contexto",
-      "Implementación de un algoritmo de repetición espaciada inspirado en Anki, optimizado para el aprendizaje de idiomas",
-      "Integración de tecnologías avanzadas de reconocimiento de voz y text-to-speech para mejorar la experiencia de aprendizaje",
-      "Diseño de una interfaz móvil intuitiva que prioriza la experiencia de usuario y mantiene altos niveles de engagement"
-    ],
-    repoUrl: "https://github.com/enolcasielles/fluento-app",
-    blogUrl: "/blog/construyendo-fluento"
+    publishedAt: '2024-02-01',
+    technologies: ['Next.js', 'NestJS', 'TypeScript', 'MySQL', 'Aurora Serverless', 'Shopify API', 'Docker', 'Kubernetes', 'AWS'],
   },
   {
-    id: "memomate",
-    order: 50,
-    publishedAt: "2024-12-04",
-    title: "MemoMate",
-    summary: "Asistente personal inteligente en Telegram que revoluciona la gestión de relaciones personales mediante IA avanzada",
-    description: "MemoMate es una innovadora solución de gestión de relaciones personales que utiliza procesamiento de lenguaje natural avanzado para transformar la manera en que recordamos y mantenemos información sobre nuestros contactos. A través de una interfaz conversacional natural en Telegram, el sistema permite a los usuarios registrar y recuperar información detallada sobre sus contactos de forma intuitiva. La aplicación emplea tecnologías de IA de última generación para analizar, categorizar y recuperar información contextualmente relevante, facilitando la construcción y mantenimiento de relaciones más significativas.",
-    images: ["/projects/memomate/cover-image.png"],
-    customer: "Proyecto Personal",
-    type: 'experiment',
-    technologies: ["NextJS", "OpenAI", "PostgreSQL", "Pinecone", "Telegram API", "TypeScript"],
-    challenges: [
-      "Diseño e implementación de una arquitectura robusta para el procesamiento de conversaciones naturales mediante la API de Telegram",
-      "Desarrollo de un sistema sofisticado de procesamiento de lenguaje natural utilizando OpenAI para la extracción y análisis de información contextual",
-      "Implementación de una estructura de base de datos optimizada en PostgreSQL para el almacenamiento eficiente de información relacional",
-      "Integración de búsqueda semántica avanzada utilizando Pinecone para recuperación precisa de información contextual",
-      "Desarrollo de un sistema de gestión de suscripciones y monitorización de uso mediante Stripe"
-    ],
-    repoUrl: "https://github.com/enolcasielles/memo-mate",
-    blogUrl: "/blog/memomate"
+    id: 'airhopping',
+    type: 'client',
+    order: 20,
+    publishedAt: '2024-01-01',
+    technologies: ['Angular', 'Flutter', 'Ionic', 'Django', 'Express', 'TypeScript', 'Python', 'Azure'],
   },
   {
-    id: "mooviment",
-    order: 10,
-    publishedAt: "2024-05-01",
-    title: "Mooviment",
-    summary: "Plataforma innovadora de Realidad Aumentada que transforma productos físicos en experiencias multimedia",
-    description: "Mooviment es una plataforma integral que revoluciona la interacción entre productos físicos y contenido digital mediante Realidad Aumentada. El sistema permite vincular un vídeo a una imagen, haciendo que parezca que el vídeo está en la imagen. La solución incluye una plataforma web para la generación de las experiencias, un ecommerce para la venta de los productos y una aplicación móvil para la visualización de experiencias AR, todo ello respaldado por una infraestructura cloud escalable.",
-    images: ["/projects/mooviment/mooviment_1.png"],
-    customer: "Mooviment Lab SL",
+    id: 'tappy',
+    type: 'client',
+    order: 30,
+    publishedAt: '2024-03-01',
+    technologies: ['NestJS', 'TypeScript', 'MySQL', 'Flutter', 'Docker', 'AWS', 'Elastic Beanstalk', 'Aurora'],
+  },
+  {
+    id: 'rockstar-data',
     type: 'personal',
-    jobTitle: "Fundador y CTO",
-    technologies: ["Angular", "Flutter", "AR", "Express", "AWS", "React"],
-    challenges: [
-      "Desarrollo e integración de tecnologías AR avanzadas mediante Wikitude en una aplicación Flutter multiplataforma",
-      "Diseño e implementación de una API REST escalable con Express para la gestión robusta de usuarios y productos",
-      "Creación de un Editor de Productos intuitivo y potente utilizando Angular, facilitando la configuración y personalización de experiencias AR",
-      "Integración seamless del Editor de Productos con WooCommerce para una gestión eficiente del e-commerce",
-      "Arquitectura e implementación de una infraestructura cloud en AWS altamente disponible y escalable",
-      "Desarrollo de un sistema serverless mediante AWS Lambda para el procesamiento eficiente de assets multimedia"
-    ],
-    websiteUrl: "https://www.mooviment.com",
+    order: 1,
+    publishedAt: '2026-04-01',
+    technologies: ['Next.js', 'NestJS', 'TypeScript', 'React Native', 'Expo', 'PostgreSQL', 'OpenAI', 'AWS', 'Terraform'],
+    websiteUrl: 'https://www.rockstardata.ai',
+  },
+  {
+    id: 'atalaya',
+    type: 'personal',
+    order: 2,
+    publishedAt: '2026-11-01',
+    technologies: ['TypeScript', 'React', 'Hono', 'PostgreSQL', 'OpenAI', 'AWS', 'Terraform', 'GitHub Actions'],
+  },
+  {
+    id: 'mooviment',
+    type: 'personal',
+    order: 10,
+    publishedAt: '2024-05-01',
+    technologies: ['Angular', 'React', 'Flutter', 'Wikitude', 'Express', 'WooCommerce', 'AWS Lambda'],
+    websiteUrl: 'https://www.mooviment.com',
+  },
+  {
+    id: 'moneyup',
+    type: 'personal',
+    order: 20,
+    publishedAt: '2023-11-01',
+    technologies: ['Ionic', 'Node.js', 'TypeScript', 'MongoDB', 'Azure'],
+  },
+  {
+    id: 'fluento',
+    type: 'experiment',
+    order: 10,
+    publishedAt: '2024-12-20',
+    technologies: ['Next.js', 'React Native', 'Expo', 'OpenAI', 'Kafka', 'PostgreSQL'],
+    repoUrl: 'https://github.com/enolcasielles/fluento-app',
+    blogUrl: '/blog/construyendo-fluento',
+  },
+  {
+    id: 'memomate',
+    type: 'experiment',
+    order: 20,
+    publishedAt: '2024-12-04',
+    technologies: ['Next.js', 'OpenAI', 'PostgreSQL', 'Pinecone', 'Telegram API', 'Stripe'],
+    repoUrl: 'https://github.com/enolcasielles/memo-mate',
+    blogUrl: '/blog/memomate',
   },
   {
     id: 'ai-agency',
-    order: 80,
-    publishedAt: "2024-04-15",
-    title: 'Framework para Agencias de IA',
-    summary: 'Framework modular y escalable para el desarrollo y despliegue de agentes de inteligencia artificial personalizados',
-    description: 'Framework innovador diseñado para facilitar la creación, prueba y despliegue de agentes de inteligencia artificial especializados. La solución proporciona una arquitectura modular que permite el rápido desarrollo de agentes IA personalizados, incluyendo un entorno de pruebas y depuración. El framework está optimizado para integrarse con las últimas tecnologías de IA, permitiendo crear soluciones robustas y escalables.',
-    images: ["/projects/ai-agency/cover-image.png"],
-    customer: "Proyecto Personal",
     type: 'experiment',
-    technologies: ["OpenAI", "Next.js", "pnpm", "TypeScript", "Server Events"],
-    challenges: [
-      "Diseño e implementación de una arquitectura modular y extensible para la creación flexible de agentes de IA",
-      "Desarrollo de una integración avanzada con la API Assistant de OpenAI, optimizando el rendimiento y la eficiencia",
-      "Implementación de mecanismos que permitan la comunicación entre agentes de IA y el usuario final",
-      "Implementación de una plataforma web que permita interacturar y probar las agencias creadas",
-    ],
-    repoUrl: "https://github.com/enolcasielles/ai-agency-typescript",
-    blogUrl: "/blog/agencia-ia-proyecto-base"
+    order: 30,
+    publishedAt: '2024-04-15',
+    technologies: ['OpenAI', 'Next.js', 'TypeScript', 'Server-Sent Events', 'pnpm'],
+    repoUrl: 'https://github.com/enolcasielles/ai-agency-typescript',
+    blogUrl: '/blog/agencia-ia-proyecto-base',
   },
-  ],
-  en: [
-    {
-      id: "hexagonal-monorepo",
-      order: 100,
-      publishedAt: "2024-01-15",
-      title: "Hexagonal Architecture in Monorepo",
-      summary: "Experimental implementation of hexagonal architecture in a TypeScript monorepo, integrating Next.js and NestJS with clear separation of layers and responsibilities",
-      description: "Experimental project exploring the practical implementation of hexagonal architecture (ports and adapters) in a modern monorepo environment. The project demonstrates how to structure complex enterprise applications through layer separation into independent packages, facilitating maintainability and testing. The architecture includes a web application in Next.js and a REST API in NestJS, both sharing common domain logic through internal packages. The monorepo, managed with pnpm, implements advanced development practices such as workspaces and optimized build, providing a practical example of how to apply SOLID principles and Clean Architecture in modern TypeScript applications.",
-      images: ["/projects/hexagonal-monorepo/cover-image.png"],
-      customer: "Personal Project",
-      type: 'experiment',
-      technologies: [
-        "TypeScript",
-        "Next.js",
-        "NestJS",
-        "pnpm",
-        "Clean Architecture",
-        "Monorepo",
-        "REST API"
-      ],
-      challenges: [
-        "Design and implementation of a monorepo structure that facilitates layer separation according to hexagonal architecture principles",
-        "Development of shared packages for domain logic, use cases, and port and adapter interfaces",
-        "Implementation of dependency injection and inversion of control while maintaining decoupled and testable code",
-        "Configuration of an optimized build system that efficiently manages dependencies between packages",
-      ],
-      repoUrl: "https://github.com/enolcasielles/next-nest-clean-arquitecture",
-      blogUrl: "/blog/next-nest-clean-arquitecture"
-    },
-    {
-      id: "moneyup",
-      order: 100,
-      publishedAt: "2023-11-01",
-      title: "MoneyUp",
-      summary: "Innovative fintech application that acts as a personal financial coach, helping users achieve their savings goals through banking integration and smart analysis",
-      description: "MoneyUp represents an innovation in the fintech sector, functioning as a digital financial coach that helps users achieve their savings goals in an intelligent and automated way. The application securely integrates with the user's bank accounts to monitor movements and balances in real-time, implementing a 'virtual savings' system that sets aside and manages funds intelligently according to established goals. The platform uses advanced data analysis to optimize savings strategies, adapting to each user's spending patterns and financial capacity, all while maintaining the highest security standards in handling sensitive financial data.",
-      images: ["/projects/moneyup/cover-image.png"],
-      customer: "MoneyUp",
-      type: 'personal',
-      jobTitle: "Co-founder & CTO",
-      technologies: [
-        "Ionic",
-        "Node.js",
-        "MongoDB",
-        "TypeScript",
-        "Azure",
-        "Banking APIs",
-        "REST API",
-        "Wordpress"
-      ],
-      challenges: [
-        "Development of secure integrations with banking APIs for real-time financial data synchronization",
-        "Implementation of a savings virtualization system that enables intelligent management of financial goals",
-        "Design of a robust architecture that ensures security and privacy of sensitive financial data",
-        "Creation of analysis algorithms to optimize savings strategies based on spending patterns",
-        "Development of an intuitive mobile interface that simplifies personal financial management",
-        "Implementation of a smart notification system to keep users engaged with their goals",
-        "Integration of secure payment processing and bank transfer systems"
+  {
+    id: 'hexagonal-monorepo',
+    type: 'experiment',
+    order: 40,
+    publishedAt: '2024-01-15',
+    technologies: ['TypeScript', 'Next.js', 'NestJS', 'pnpm'],
+    repoUrl: 'https://github.com/enolcasielles/next-nest-clean-arquitecture',
+    blogUrl: '/blog/next-nest-clean-arquitecture',
+  },
+];
+
+const copy: Record<string, Record<string, ProjectCopy>> = {
+  es: {
+    beeping: {
+      title: 'Beeping',
+      summary: 'El sistema con el que un almacén prepara los pedidos de varias tiendas online conectadas a Shopify.',
+      role: 'Desarrollador full stack',
+      situation:
+        'Un centro logístico prepara pedidos para muchas tiendas online a la vez. Administración, tiendas y operarios necesitan ver la misma información, pero cada uno hace un trabajo distinto con ella.',
+      work: [
+        'Integré la API de Shopify para que los pedidos de cada tienda entren solos en el almacén.',
+        'Construí un flujo de trabajo para cada perfil (administrador, tienda y operario), con sus propios permisos.',
+        'Desarrollé la gestión de almacén para la preparación de pedidos y los informes de actividad.',
+        'Desplegué la plataforma en Kubernetes sobre AWS, con una base de datos que ajusta su capacidad a la demanda.',
       ],
     },
-    {
-      id: "beeping",
-      order: 40,
-      publishedAt: "2024-02-01",
-      title: "Beeping",
-      summary: "Comprehensive logistics management platform that optimizes picking and fulfillment operations for e-commerce through Shopify integration",
-      description: "Advanced enterprise solution designed to optimize the operations of a logistics center specialized in picking services for e-commerce. The system implements a multi-user architecture that manages different roles and access levels, facilitating coordination between administrators, online stores, and warehouse operators. The platform integrates natively with the Shopify API, enabling real-time order synchronization and automating warehouse workflows. The system architecture is built on modern technologies and deployed on a robust and scalable cloud infrastructure, ensuring high availability and optimal performance even during high-demand periods.",
-      images: ["/projects/beeping/cover-image.png"],
-      customer: "Logistics Warehouse",
-      type: 'client',
-      jobTitle: "Full Stack Developer",
-      technologies: [
-        "Next.js",
-        "NestJS",
-        "MySQL",
-        "TypeScript",
-        "Kubernetes",
-        "AWS",
-        "Aurora Serverless",
-        "Shopify API",
-        "Docker",
-        "REST API"
+    airhopping: {
+      title: 'Airhopping',
+      summary: 'La web, las apps y el panel de operaciones de una agencia de viajes multidestino.',
+      role: 'Desarrollador frontend y móvil',
+      situation:
+        'Airhopping vende viajes con varios destinos encadenados. Necesitaba una web y una app para el viajero y, por detrás, una herramienta para que su equipo gestionara cada viaje y cada reserva.',
+      work: [
+        'Desarrollé la primera versión de la web en Angular.',
+        'Diseñé y construí el panel de operaciones que usa el equipo interno para gestionar viajes y reservas.',
+        'Saqué la primera app móvil con Ionic y después lideré su migración a Flutter.',
+        'Añadí funcionalidad al backend en Django cuando el producto lo pedía.',
       ],
-      challenges: [
-        "Design and implementation of a multi-user architecture with advanced role and permission management",
-        "Development of a robust integration with Shopify API for order synchronization and inventory management",
-        "Implementation of a warehouse management system optimized for picking and fulfillment operations",
-        "Creation of specific interfaces and adapted workflows for each user type (administrator, store, operator)",
-        "Deployment and management of infrastructure on a Kubernetes cluster in AWS, ensuring high availability",
-        "Implementation of a scalable database architecture using Aurora Serverless to optimize costs and performance",
-        "Development of a reporting and analytics system for tracking logistics KPIs and operational performance"
+      outcome:
+        'La app completó el paso de Ionic a Flutter. Trabajé con ellos entre 2017 y 2022, desde la primera versión de la web.',
+    },
+    tappy: {
+      title: 'Tappy',
+      summary: 'Grifos de cerveza conectados que el cliente abre y paga desde el móvil.',
+      role: 'Responsable de backend',
+      situation:
+        'Tappy quería que los clientes de un bar se sirvieran su propia cerveza. Eso obliga a coordinar tres cosas que fallan de formas distintas: un grifo físico, una app y un cobro.',
+      work: [
+        'Diseñé y construí el backend que decide quién puede abrir cada grifo y registra lo que consume.',
+        'Definí la API que comunica la app con los dispositivos.',
+        'Integré los pagos y el saldo de cada usuario.',
+        'Monté la infraestructura en AWS, los despliegues automáticos y la monitorización de los grifos.',
+        'Supervisé la app en Flutter y colaboré en su desarrollo.',
       ],
     },
-    {
-      id: "tappy",
-      order: 60,
-      publishedAt: "2024-03-01",
-      title: "Tappy",
-      summary: "Innovative IoT system that revolutionizes the beer serving experience through an automated platform and intuitive mobile app",
-      description: "Tappy represents a pioneering solution in the hospitality sector that transforms the traditional beer serving experience through an advanced IoT system. The platform integrates specialized hardware with a robust backend infrastructure and an intuitive mobile application, allowing users to pour their own beer in an automated way. The system includes user management, consumption control, payment system integration, and real-time tap status monitoring, all backed by a highly available and scalable cloud architecture on AWS. The infrastructure uses managed services such as Elastic Beanstalk for application deployment, Aurora for database, S3 for storage, and SES for email communications.",
-      images: ["/projects/tappy/cover-image.png"],
-      customer: "Tappy",
-      type: 'client',
-      jobTitle: "Lead Backend Developer",
-      technologies: ["NestJS", "MySQL", "Flutter", "TypeScript", "Docker", "AWS", "Elastic Beanstalk", "Aurora", "S3", "SES", "REST API"],
-      challenges: [
-        "Design and implementation of a robust and scalable backend architecture using NestJS and MySQL",
-        "Development of a secure authentication and authorization system for tap access control",
-        "Implementation of a REST API for real-time communication between the mobile application and IoT devices",
-        "Integration of payment systems and transaction management for consumption control",
-        "Supervision and contribution to Flutter mobile application development, ensuring proper backend integration",
-        "Implementation of a monitoring and diagnostic system for preventive device maintenance",
-        "Architecture and implementation of cloud infrastructure on AWS using managed services like Elastic Beanstalk, Aurora, S3, SES",
-        "Configuration of CI/CD pipelines to automate deployments and ensure code quality"
+    'rockstar-data': {
+      title: 'RockStar Data',
+      summary: 'Los datos de todos los locales de un grupo de restauración en un solo sitio, con asesores de IA a los que preguntar.',
+      role: 'Cofundador y CTO',
+      situation:
+        'Un grupo de restauración tiene las ventas en el TPV, las compras en otro programa y los turnos y la contabilidad en otros más. Para saber cómo va el negocio, alguien junta todo a mano en una hoja de cálculo.',
+      work: [
+        'Diseñé la arquitectura que trae los datos de cada sistema, sin que el grupo cambie las herramientas que ya usa.',
+        'Dirijo al equipo de desarrollo y programo con él la plataforma, tanto la web como la app móvil.',
+        'Integré la plataforma de datos en la base de datos principal: menos sistemas que mantener y cambios mucho más rápidos.',
+        'Diseñé un motor de dashboards por configuración, para montar uno nuevo sin programarlo.',
+        'Implanté un flujo de desarrollo en el que personas y agentes de IA trabajan sobre un plan.',
+        'Incorporamos asesores de IA que responden con los datos del negocio y solo con lo que cada persona tiene permiso para ver.',
+      ],
+      outcome: 'En producción y en desarrollo continuo. Es mi trabajo principal desde abril de 2026.',
+    },
+    atalaya: {
+      title: 'Atalaya',
+      summary: 'Mi producto para empresas pequeñas: software a medida por una cuota mensual, con el mantenimiento y las mejoras incluidos.',
+      role: 'Fundador',
+      situation:
+        'El software a medida suele salir caro porque cada proyecto empieza de cero y luego se mantiene por separado. Por eso muchas empresas pequeñas siguen con hojas de cálculo.',
+      work: [
+        'Construí una base común de la que nace la aplicación de cada cliente y desde la que recibe las mejoras.',
+        'Separé los datos: cada cliente tiene su propia base de datos.',
+        'Diseñé el ciclo de cambios: el cliente lo pide desde su aplicación, lo prueba en un enlace y lo aprueba antes de publicarlo.',
+        'Uso agentes de IA para desarrollar, con pruebas automáticas que cada cambio debe superar.',
+      ],
+      outcome: 'En producción desde noviembre de 2026. El primer cliente es un bar de tapas que gestiona con ella sus proveedores y facturas.',
+    },
+    mooviment: {
+      title: 'Mooviment',
+      summary: 'Imágenes que cobran vida: apuntas con el móvil y el vídeo aparece sobre ellas.',
+      role: 'Fundador y CTO',
+      situation:
+        'Mooviment vincula un vídeo a una imagen mediante realidad aumentada. Para venderlo como producto hacía falta todo el recorrido: crear la experiencia, comprarla y verla.',
+      work: [
+        'Construí el editor con el que cada cliente crea su producto y lo integré con la tienda en WooCommerce.',
+        'Desarrollé la app en Flutter que reconoce la imagen y reproduce el vídeo encima.',
+        'Monté la API y el procesado de vídeo e imagen en AWS.',
+      ],
+      outcome: 'Sigue activo como proyecto paralelo.',
+    },
+    moneyup: {
+      title: 'MoneyUp',
+      summary: 'Una app que se conecta a tu banco y te ayuda a ahorrar para un objetivo concreto.',
+      role: 'Cofundador y CTO',
+      situation:
+        'Ahorrar para algo concreto es difícil cuando todo el dinero está en la misma cuenta. MoneyUp lo separaba de forma virtual, sin moverlo del banco.',
+      work: [
+        'Integré las API bancarias para leer saldos y movimientos.',
+        'Diseñé el ahorro virtual: cuánto apartar para cada objetivo según los gastos de cada persona.',
+        'Desarrollé la app móvil, el backend y los avisos.',
+      ],
+      outcome: 'Estuvo en marcha entre 2016 y 2017.',
+    },
+    fluento: {
+      title: 'Fluento',
+      summary: 'Una app para mejorar el inglés traduciendo frases, con corrección por IA.',
+      role: 'Proyecto personal',
+      situation:
+        'Quería practicar inglés con traducción inversa: lees una frase en español, la escribes en inglés y comparas. El problema es que hay muchas respuestas correctas y hace falta alguien que te corrija.',
+      work: [
+        'Usé un modelo de lenguaje para evaluar gramática, vocabulario y naturalidad de cada respuesta.',
+        'Añadí repetición espaciada, inspirada en Anki, para que vuelvan las frases que más cuestan.',
+        'Integré reconocimiento de voz y lectura en voz alta.',
       ],
     },
-    {
-      id: "airhopping",
-      order: 80,
-      publishedAt: "2024-01-01",
-      title: "Airhopping",
-      summary: "Innovative multi-destination travel platform that revolutionizes itinerary planning through advanced web and mobile technology",
-      description: "Airhopping represents an innovation in the tourism sector, offering a comprehensive platform for planning and booking multi-destination trips. The project encompasses multiple technological solutions: a web platform for end users, a sophisticated operations panel for internal management, and native mobile applications that facilitate the traveler's experience. The system architecture constantly evolves to incorporate the latest technologies and improve user experience, highlighting the successful migration of the mobile application from Ionic to Flutter to optimize performance and user experience.",
-      images: ["/projects/airhopping/cover-image.png"],
-      customer: "Airhopping",
-      type: 'client',
-      jobTitle: "Frontend & Mobile Developer",
-      technologies: [
-        "Angular",
-        "Flutter",
-        "Ionic",
-        "Django",
-        "Express",
-        "TypeScript",
-        "Python",
-        "JavaScript",
-        "SCSS",
-        "REST API",
-        "Azure"
-      ],
-      challenges: [
-        "Development and implementation of the first version of the web platform with Angular, establishing the foundation for user experience",
-        "Design and development of an operations panel for internal management of trips and bookings",
-        "Creation of the first version of the mobile application using Ionic, enabling rapid mobile market entry",
-        "Leadership and execution of mobile application migration to Flutter, significantly improving performance and user experience",
-        "Implementation of specific backend functionalities using Django, contributing to the overall system architecture"
+    memomate: {
+      title: 'MemoMate',
+      summary: 'Un bot de Telegram que recuerda lo que le cuentas sobre tus contactos.',
+      role: 'Proyecto personal',
+      situation:
+        'Olvidamos detalles de la gente que conocemos, y nadie rellena una ficha después de cada conversación. La idea era poder contárselo a un chat y preguntarle más tarde.',
+      work: [
+        'Conecté Telegram con un asistente que extrae los datos de cada mensaje y los guarda ordenados.',
+        'Añadí búsqueda semántica para encontrar a alguien por lo que recuerdas de esa persona.',
+        'Implementé suscripciones y control de uso con Stripe.',
       ],
     },
-    {
-      id: "fluento",
-      order: 10,
-      publishedAt: "2024-12-20",
-      title: "Fluento",
-      summary: "Innovative mobile application that revolutionizes English learning through AI and reverse translation",
-      description: "Fluento represents an innovation in the language learning field, combining proven methodologies with cutting-edge technology. The application implements the reverse translation method, backed by advanced AI, where users translate sentences from Spanish to English receiving instant and personalized feedback. This approach not only improves grammatical accuracy and vocabulary, but also develops the user's natural linguistic intuition. The application incorporates an adaptive learning system, based on Anki, that adjusts the frequency of exercises according to individual progress, thus maximizing learning efficiency.",
-      images: ["/projects/fluento/cover-image.png"],
-      customer: "Personal Project",
-      type: 'experiment',
-      technologies: ["NextJS", "React Native", "Expo", "OpenAI", "TypeScript", "Kafka", "PostgreSQL"],
-      challenges: [
-        "Development of an AI-based evaluation system that analyzes multiple linguistic aspects: grammar, vocabulary, naturalness, and context",
-        "Implementation of a spaced repetition algorithm inspired by Anki, optimized for language learning",
-        "Integration of advanced voice recognition and text-to-speech technologies to improve the learning experience",
-        "Design of an intuitive mobile interface that prioritizes user experience and maintains high engagement levels"
+    'ai-agency': {
+      title: 'Base para agencias de IA',
+      summary: 'Una estructura en TypeScript para crear y probar varios agentes de IA que colaboran.',
+      role: 'Proyecto personal',
+      situation:
+        'Un solo asistente se queda corto cuando la tarea mezcla varios trabajos. Quería una base para repartirla entre agentes y ver qué hace cada uno.',
+      work: [
+        'Diseñé una estructura modular para definir agentes y sus herramientas.',
+        'Resolví la comunicación entre los agentes y con la persona que los usa.',
+        'Construí una web para probar las agencias y seguir la conversación.',
       ],
-      repoUrl: "https://github.com/enolcasielles/fluento-app",
-      blogUrl: "/blog/construyendo-fluento"
     },
-    {
-      id: "memomate",
-      order: 50,
-      publishedAt: "2024-12-04",
-      title: "MemoMate",
-      summary: "Intelligent personal assistant on Telegram that revolutionizes personal relationship management through advanced AI",
-      description: "MemoMate is an innovative personal relationship management solution that uses advanced natural language processing to transform the way we remember and maintain information about our contacts. Through a natural conversational interface on Telegram, the system allows users to record and retrieve detailed information about their contacts intuitively. The application employs cutting-edge AI technologies to analyze, categorize, and retrieve contextually relevant information, facilitating the building and maintenance of more meaningful relationships.",
-      images: ["/projects/memomate/cover-image.png"],
-      customer: "Personal Project",
-      type: 'experiment',
-      technologies: ["NextJS", "OpenAI", "PostgreSQL", "Pinecone", "Telegram API", "TypeScript"],
-      challenges: [
-        "Design and implementation of a robust architecture for processing natural conversations through the Telegram API",
-        "Development of a sophisticated natural language processing system using OpenAI for contextual information extraction and analysis",
-        "Implementation of an optimized database structure in PostgreSQL for efficient storage of relational information",
-        "Integration of advanced semantic search using Pinecone for precise contextual information retrieval",
-        "Development of a subscription management and usage monitoring system through Stripe"
+    'hexagonal-monorepo': {
+      title: 'Arquitectura hexagonal en un monorepo',
+      summary: 'Un ejemplo completo de cómo separar negocio e infraestructura con Next.js y NestJS.',
+      role: 'Proyecto personal',
+      situation:
+        'Se escribe mucho sobre arquitectura hexagonal y hay pocos ejemplos que se puedan ejecutar. Quise construir uno con una web y una API que comparten la misma lógica de negocio.',
+      work: [
+        'Separé dominio, casos de uso e infraestructura en paquetes independientes.',
+        'Conecté las piezas con inyección de dependencias para poder probarlas por separado.',
+        'Configuré el monorepo y los builds con pnpm.',
       ],
-      repoUrl: "https://github.com/enolcasielles/memo-mate",
-      blogUrl: "/blog/memomate"
     },
-    {
-      id: "mooviment",
-      order: 10,
-      publishedAt: "2024-05-01",
-      title: "Mooviment",
-      summary: "Innovative Augmented Reality platform that transforms physical products into multimedia experiences",
-      description: "Mooviment is a comprehensive platform that revolutionizes the interaction between physical products and digital content through Augmented Reality. The system allows linking a video to an image, making it appear as if the video is in the image. The solution includes a web platform for generating experiences, an e-commerce for selling products, and a mobile application for viewing AR experiences, all backed by a scalable cloud infrastructure.",
-      images: ["/projects/mooviment/mooviment_1.png"],
-      customer: "Mooviment Lab SL",
-      type: 'personal',
-      jobTitle: "Founder and CTO",
-      technologies: ["Angular", "Flutter", "AR", "Express", "AWS", "React"],
-      challenges: [
-        "Development and integration of advanced AR technologies through Wikitude in a cross-platform Flutter application",
-        "Design and implementation of a scalable REST API with Express for robust user and product management",
-        "Creation of an intuitive and powerful Product Editor using Angular, facilitating AR experience configuration and customization",
-        "Seamless integration of the Product Editor with WooCommerce for efficient e-commerce management",
-        "Architecture and implementation of highly available and scalable cloud infrastructure on AWS",
-        "Development of a serverless system using AWS Lambda for efficient multimedia asset processing"
+  },
+  en: {
+    beeping: {
+      title: 'Beeping',
+      summary: 'The system a warehouse uses to fulfil orders for many online stores connected to Shopify.',
+      role: 'Full stack developer',
+      situation:
+        'A logistics centre fulfils orders for many online stores at once. Admins, stores and warehouse staff need to see the same information, but each of them does a different job with it.',
+      work: [
+        "Integrated the Shopify API so each store's orders reach the warehouse on their own.",
+        'Built a separate workflow for admins, stores and warehouse staff, each with its own permissions.',
+        'Developed the warehouse management for order picking, plus activity reports.',
+        'Deployed the platform on Kubernetes in AWS, with a database that scales its capacity to demand.',
       ],
-      websiteUrl: "https://www.mooviment.com",
     },
-    {
-      id: 'ai-agency',
-      order: 80,
-      publishedAt: "2024-04-15",
-      title: 'AI Agency Framework',
-      summary: 'Modular and scalable framework for the development and deployment of custom artificial intelligence agents',
-      description: 'Innovative framework designed to facilitate the creation, testing, and deployment of specialized artificial intelligence agents. The solution provides a modular architecture that enables rapid development of custom AI agents, including a testing and debugging environment. The framework is optimized to integrate with the latest AI technologies, enabling the creation of robust and scalable solutions.',
-      images: ["/projects/ai-agency/cover-image.png"],
-      customer: "Personal Project",
-      type: 'experiment',
-      technologies: ["OpenAI", "Next.js", "pnpm", "TypeScript", "Server Events"],
-      challenges: [
-        "Design and implementation of a modular and extensible architecture for flexible AI agent creation",
-        "Development of an advanced integration with OpenAI's Assistant API, optimizing performance and efficiency",
-        "Implementation of mechanisms that allow communication between AI agents and the end user",
-        "Implementation of a web platform to interact and test created agencies",
+    airhopping: {
+      title: 'Airhopping',
+      summary: 'The website, mobile apps and operations dashboard of a multi-city travel agency.',
+      role: 'Frontend and mobile developer',
+      situation:
+        'Airhopping sells trips that chain several destinations. It needed a website and an app for travellers and, behind them, a tool for its team to manage every trip and booking.',
+      work: [
+        'Built the first version of the website in Angular.',
+        'Designed and built the operations dashboard the internal team uses to manage trips and bookings.',
+        'Shipped the first mobile app with Ionic, then led its migration to Flutter.',
+        'Added backend features in Django when the product needed them.',
       ],
-      repoUrl: "https://github.com/enolcasielles/ai-agency-typescript",
-      blogUrl: "/blog/agencia-ia-proyecto-base"
+      outcome:
+        'The app completed its move from Ionic to Flutter. I worked with them from 2017 to 2022, starting with the first version of the website.',
     },
-  ]
+    tappy: {
+      title: 'Tappy',
+      summary: 'Connected beer taps that customers open and pay for from their phone.',
+      role: 'Backend lead',
+      situation:
+        'Tappy wanted bar customers to pour their own beer. That means coordinating three things that fail in different ways: a physical tap, an app and a payment.',
+      work: [
+        'Designed and built the backend that decides who can open each tap and records what they drink.',
+        'Defined the API between the app and the devices.',
+        "Integrated payments and each user's balance.",
+        'Set up the AWS infrastructure, automated deployments and tap monitoring.',
+        'Supervised the Flutter app and contributed to it.',
+      ],
+    },
+    'rockstar-data': {
+      title: 'RockStar Data',
+      summary: "All of a restaurant group's data in one place, with AI advisors you can ask about it.",
+      role: 'Co-founder and CTO',
+      situation:
+        'A restaurant group has its sales in the till system, its purchases in another program, and its shifts and accounts in others still. To know how the business is doing, someone pulls it all together by hand in a spreadsheet.',
+      work: [
+        'Designed the architecture that brings in data from each system, so the group keeps the tools it already uses.',
+        'I lead the development team and build the platform with them, both the web app and the mobile app.',
+        'Moved the data platform into the main database: fewer systems to maintain and much faster changes.',
+        'Designed a configuration-driven dashboard engine, so a new one can be set up without coding it.',
+        'Introduced a development workflow where people and AI agents work from a plan.',
+        "We added AI advisors that answer using the business's own data, limited to what each person is allowed to see.",
+      ],
+      outcome: 'In production and under continuous development. It has been my main job since April 2026.',
+    },
+    atalaya: {
+      title: 'Atalaya',
+      summary: 'My product for small companies: custom software for a monthly fee, with maintenance and improvements included.',
+      role: 'Founder',
+      situation:
+        'Custom software tends to be expensive because every project starts from scratch and is then maintained separately. That is why many small companies stay on spreadsheets.',
+      work: [
+        "Built a common base that each client's application starts from and keeps receiving improvements from.",
+        'Kept data separate: each client has its own database.',
+        'Designed the change cycle: clients request a change from their application, try it on a link and approve it before it goes live.',
+        'I use AI agents for development, with automated tests every change has to pass.',
+      ],
+      outcome: 'In production since November 2026. The first client is a tapas bar that manages its suppliers and invoices with it.',
+    },
+    mooviment: {
+      title: 'Mooviment',
+      summary: 'Pictures that come to life: point your phone and the video plays on top.',
+      role: 'Founder and CTO',
+      situation:
+        'Mooviment links a video to a picture using augmented reality. Selling it as a product took the whole journey: creating the experience, buying it and watching it.',
+      work: [
+        'Built the editor customers use to create their product, and connected it to the WooCommerce store.',
+        'Developed the Flutter app that recognises the picture and plays the video over it.',
+        'Set up the API and the video and image processing on AWS.',
+      ],
+      outcome: 'Still running as a side project.',
+    },
+    moneyup: {
+      title: 'MoneyUp',
+      summary: 'An app that connects to your bank and helps you save for a specific goal.',
+      role: 'Co-founder and CTO',
+      situation:
+        'Saving for something specific is hard when all your money sits in one account. MoneyUp set it aside virtually, without moving it out of the bank.',
+      work: [
+        'Integrated banking APIs to read balances and transactions.',
+        "Designed the virtual savings: how much to set aside for each goal based on each person's spending.",
+        'Built the mobile app, the backend and the notifications.',
+      ],
+      outcome: 'It ran from 2016 to 2017.',
+    },
+    fluento: {
+      title: 'Fluento',
+      summary: 'An app for improving your English by translating sentences, corrected by AI.',
+      role: 'Personal project',
+      situation:
+        'I wanted to practise English through reverse translation: read a sentence in Spanish, write it in English and compare. The catch is that many answers are right, so you need someone to correct you.',
+      work: [
+        'Used a language model to assess the grammar, vocabulary and naturalness of each answer.',
+        'Added spaced repetition, inspired by Anki, so the hardest sentences come back.',
+        'Integrated speech recognition and text-to-speech.',
+      ],
+    },
+    memomate: {
+      title: 'MemoMate',
+      summary: 'A Telegram bot that remembers what you tell it about your contacts.',
+      role: 'Personal project',
+      situation:
+        'We forget details about the people we meet, and nobody fills in a form after every conversation. The idea was to tell a chat instead, and ask it later.',
+      work: [
+        'Connected Telegram to an assistant that extracts the details from each message and stores them in order.',
+        'Added semantic search, so you can find someone by whatever you remember about them.',
+        'Implemented subscriptions and usage limits with Stripe.',
+      ],
+    },
+    'ai-agency': {
+      title: 'A base for AI agencies',
+      summary: 'A TypeScript structure for building and testing AI agents that work together.',
+      role: 'Personal project',
+      situation:
+        'A single assistant falls short when a task mixes several jobs. I wanted a base for splitting it between agents and seeing what each one does.',
+      work: [
+        'Designed a modular structure for defining agents and their tools.',
+        'Worked out how agents talk to each other and to the person using them.',
+        'Built a web app for testing agencies and following the conversation.',
+      ],
+    },
+    'hexagonal-monorepo': {
+      title: 'Hexagonal architecture in a monorepo',
+      summary: 'A complete example of separating business logic from infrastructure with Next.js and NestJS.',
+      role: 'Personal project',
+      situation:
+        'Much is written about hexagonal architecture, with few examples you can actually run. I set out to build one with a web app and an API sharing the same business logic.',
+      work: [
+        'Split domain, use cases and infrastructure into independent packages.',
+        'Wired them with dependency injection so each can be tested on its own.',
+        'Set up the monorepo and builds with pnpm.',
+      ],
+    },
+  },
 };
+
+export const projects: Record<string, Project[]> = Object.fromEntries(
+  Object.entries(copy).map(([locale, texts]) => [
+    locale,
+    base.map((project) => ({ ...project, ...texts[project.id] })),
+  ]),
+);
+
+export function getProjects(locale: string, type: ProjectType): Project[] {
+  return projects[locale]
+    .filter((project) => project.type === type)
+    .sort((a, b) => a.order - b.order);
+}
