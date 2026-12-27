@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "siteTitle": "Enol Casielles: de procesos manuales a software en producción",
-    "siteDescription": "Entro en tu empresa, entiendo cómo trabaja el equipo y construyo el software que necesita. Casi 15 años llevando soluciones a producción.",
+    "siteDescription": "Entro en tu empresa, entiendo cómo trabaja el equipo y construyo el software que necesita. 12 años llevando soluciones a producción.",
     "howTitle": "Cómo trabajo",
     "howDescription": "Entro, entiendo el proceso real, construyo la solución con tu equipo y la dejo funcionando.",
     "projectsTitle": "Proyectos",
@@ -39,7 +39,7 @@
     "help3Text": "Agentes que trabajan con los datos de tu empresa, con límites claros y una persona que revisa donde un error cuesta dinero.",
     "casesTitle": "Lo que he construido",
     "casesLink": "Ver todos los proyectos",
-    "aboutTitle": "Casi 15 años construyendo producto",
+    "aboutTitle": "12 años construyendo producto",
     "aboutText": "He fundado empresas, he liderado equipos y he programado casi todo lo que cuento aquí. Hoy soy CTO y cofundador de RockStar Data, donde trabajamos con datos y agentes de IA para grupos de restauración.",
     "aboutLink": "Mi trayectoria",
     "blogTitle": "Últimos artículos",
@@ -83,7 +83,7 @@
     "title": "Proyectos",
     "description": "Qué necesitaba cada empresa y qué construí yo.",
     "clients": "Para empresas",
-    "startups": "Empresas que he fundado",
+    "startups": "Empresas y productos que he creado",
     "experiments": "Proyectos personales",
     "experimentsDescription": "Donde pruebo ideas y tecnología antes de recomendarlas."
   },
@@ -106,7 +106,7 @@
   },
   "AboutPage": {
     "title": "Desarrollo software y me quedo hasta que funciona",
-    "lead1": "Llevo casi 15 años entre startups y empresas, construyendo productos desde cero. He sido fundador, responsable técnico y desarrollador, a veces todo a la vez.",
+    "lead1": "Llevo 12 años entre startups y empresas, construyendo productos desde cero. He sido fundador, responsable técnico y desarrollador, a veces todo a la vez.",
     "lead2": "Eso me enseñó que lo difícil no suele ser el código. Lo difícil es entender qué necesita la gente que va a usarlo y conseguir que siga funcionando cuando ya no estás delante.",
     "experienceTitle": "Trayectoria",
     "educationTitle": "Formación",

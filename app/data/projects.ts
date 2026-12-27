@@ -53,6 +53,15 @@ const base: ProjectBase[] = [
     technologies: ['NestJS', 'TypeScript', 'MySQL', 'Flutter', 'Docker', 'AWS', 'Elastic Beanstalk', 'Aurora'],
   },
   {
+    id: 'rockstar-data',
+    type: 'personal',
+    order: 1,
+    publishedAt: '2026-04-01',
+    images: [],
+    technologies: ['Next.js', 'NestJS', 'TypeScript', 'React Native', 'Expo', 'PostgreSQL', 'OpenAI', 'AWS', 'Terraform'],
+    websiteUrl: 'https://www.rockstardata.ai',
+  },
+  {
     id: 'mooviment',
     type: 'personal',
     order: 10,
@@ -154,6 +163,20 @@ const copy: Record<string, Record<string, ProjectCopy>> = {
         'Monté la infraestructura en AWS, los despliegues automáticos y la monitorización de los grifos.',
         'Supervisé la app en Flutter y colaboré en su desarrollo.',
       ],
+    },
+    'rockstar-data': {
+      title: 'RockStar Data',
+      summary: 'Los datos de todos los locales de un grupo de restauración en un solo sitio, con asesores de IA a los que preguntar.',
+      role: 'Cofundador y CTO',
+      situation:
+        'Un grupo de restauración tiene las ventas en el TPV, las compras en otro programa y los turnos y la contabilidad en otros más. Para saber cómo va el negocio, alguien junta todo a mano en una hoja de cálculo.',
+      work: [
+        'Diseñé la arquitectura que trae los datos de cada sistema, sin que el grupo cambie las herramientas que ya usa.',
+        'Dirijo al equipo de desarrollo y programo con él la plataforma, tanto la web como la app móvil.',
+        'Definimos cada indicador una sola vez, para que una cifra signifique lo mismo en todos los locales.',
+        'Incorporamos asesores de IA que responden con los datos del negocio y solo con lo que cada persona tiene permiso para ver.',
+      ],
+      outcome: 'En producción y en desarrollo continuo. Es mi trabajo principal desde abril de 2026.',
     },
     mooviment: {
       title: 'Mooviment',
@@ -272,6 +295,20 @@ const copy: Record<string, Record<string, ProjectCopy>> = {
         'Set up the AWS infrastructure, automated deployments and tap monitoring.',
         'Supervised the Flutter app and contributed to it.',
       ],
+    },
+    'rockstar-data': {
+      title: 'RockStar Data',
+      summary: "All of a restaurant group's data in one place, with AI advisors you can ask about it.",
+      role: 'Co-founder and CTO',
+      situation:
+        'A restaurant group has its sales in the till system, its purchases in another program, and its shifts and accounts in others still. To know how the business is doing, someone pulls it all together by hand in a spreadsheet.',
+      work: [
+        'Designed the architecture that brings in data from each system, so the group keeps the tools it already uses.',
+        'I lead the development team and build the platform with them, both the web app and the mobile app.',
+        'We define each metric only once, so a figure means the same thing in every venue.',
+        "We added AI advisors that answer using the business's own data, limited to what each person is allowed to see.",
+      ],
+      outcome: 'In production and under continuous development. It has been my main job since April 2026.',
     },
     mooviment: {
       title: 'Mooviment',

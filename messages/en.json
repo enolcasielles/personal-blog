@@ -1,7 +1,7 @@
 {
   "Metadata": {
     "siteTitle": "Enol Casielles: from manual processes to software in production",
-    "siteDescription": "I join your company, learn how the team works and build the software it needs with them. Almost 15 years taking solutions to production.",
+    "siteDescription": "I join your company, learn how the team works and build the software it needs with them. 12 years taking solutions to production.",
     "howTitle": "How I work",
     "howDescription": "I step in, understand the real process, build the solution with your team and leave it running.",
     "projectsTitle": "Projects",
@@ -39,7 +39,7 @@
     "help3Text": "Agents that work with your company's data, with clear limits and a person checking wherever a mistake costs money.",
     "casesTitle": "What I've built",
     "casesLink": "See all projects",
-    "aboutTitle": "Almost 15 years building products",
+    "aboutTitle": "12 years building products",
     "aboutText": "I've founded companies, led teams and written most of the code behind what you see here. Today I'm CTO and co-founder of RockStar Data, where we work with data and AI agents for restaurant groups.",
     "aboutLink": "My background",
     "blogTitle": "Latest articles",
@@ -83,7 +83,7 @@
     "title": "Projects",
     "description": "What each company needed and what I built.",
     "clients": "For companies",
-    "startups": "Companies I founded",
+    "startups": "Companies and products I've created",
     "experiments": "Personal projects",
     "experimentsDescription": "Where I test ideas and technology before recommending them."
   },
@@ -106,7 +106,7 @@
   },
   "AboutPage": {
     "title": "I build software and stay until it works",
-    "lead1": "I've spent almost 15 years between startups and companies, building products from scratch. I've been a founder, a tech lead and a developer, sometimes all at once.",
+    "lead1": "I've spent 12 years between startups and companies, building products from scratch. I've been a founder, a tech lead and a developer, sometimes all at once.",
     "lead2": "It taught me that the code is rarely the hard part. The hard part is understanding what the people who'll use it need, and making sure it keeps working when you're no longer in the room.",
     "experienceTitle": "Experience",
     "educationTitle": "Training",
